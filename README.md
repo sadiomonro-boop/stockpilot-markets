@@ -9,6 +9,15 @@
 >
 > Original StockPilot entry (Base Stocks Maxxing — Agentic Stock Finance):
 > research notes in [RESEARCH.md](RESEARCH.md).
+>
+> **Status — Day 1 verified (3 Dec 2026):** base agent tests **29/29 pass**;
+> Uniswap v3 WETH/USDC pools confirmed live on Base Sepolia (deepest: 0.3%
+> pool, 4,140.05 USDC/WETH, liquidity 5.41×10¹⁴); no B20 stock contract
+> exists on Base Sepolia, so stock trades stay paper. Full evidence:
+> [FEASIBILITY.md](FEASIBILITY.md) · design: [ARCHITECTURE.md](ARCHITECTURE.md).
+> TradeJournal (Base Sepolia):
+> [`0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4`](https://sepolia.basescan.org/address/0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4).
+> No swap has been executed yet — none is claimed.
 
 # StockPilot — research-to-portfolio agent for tokenized stocks
 
