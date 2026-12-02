@@ -1,3 +1,15 @@
+# StockPilot Markets — research-to-portfolio agent for onchain markets
+
+> **ETHGlobal Agentic Markets entry (3–10 Dec 2026, Continuity Track).**
+> Extends the live [StockPilot](https://github.com/sadiomonro-boop/stockpilot-agent)
+> paper-trading agent with a Uniswap testnet execution layer, an ENS agent
+> identity, and a live demo dashboard. **Paper trading only — no real money,
+> no mainnet trading, no token launched.** See [FEASIBILITY.md](FEASIBILITY.md)
+> and [ARCHITECTURE.md](ARCHITECTURE.md).
+>
+> Original StockPilot entry (Base Stocks Maxxing — Agentic Stock Finance):
+> research notes in [RESEARCH.md](RESEARCH.md).
+
 # StockPilot — research-to-portfolio agent for tokenized stocks
 
 **Entry for the Base Stocks Maxxing — Agentic Stock Finance track ($20,000 pool).**
