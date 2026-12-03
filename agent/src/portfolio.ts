@@ -2,6 +2,7 @@
 // fees, no slippage, no leverage, no shorting. Pure functions over an
 // explicit Portfolio object so every fill is reproducible in tests.
 
+import { agentIdentity } from "./identity.js";
 import type { ExecutedTrade, PlannedTrade, Position } from "./types.js";
 
 export interface Portfolio {
@@ -64,6 +65,7 @@ export function applyTrade(
       cycle,
       journalTx: null,
       journalStatus: "skipped",
+      agentIdentity: agentIdentity(),
       reason:
         tokens < trade.tokens
           ? `${trade.reason}; partial fill ${tokens.toFixed(6)} of ${trade.tokens.toFixed(6)} tokens (cash limit)`
@@ -90,6 +92,7 @@ export function applyTrade(
     cycle,
     journalTx: null,
     journalStatus: "skipped",
+    agentIdentity: agentIdentity(),
     reason:
       tokens < trade.tokens
         ? `${trade.reason}; partial fill ${tokens.toFixed(6)} of ${trade.tokens.toFixed(6)} tokens (holding limit)`

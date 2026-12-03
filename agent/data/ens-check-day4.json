@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-12-03T02:13:59.538Z",
+  "day1Rpc": "https://cloudflare-eth.com (failed twice, Day 1)",
+  "vitalikExpected": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+  "vitalikLookup": [
+    {
+      "rpc": "https://eth.llamarpc.com",
+      "ok": false,
+      "address": null,
+      "latencyMs": 1017,
+      "error": "HTTP request failed.\n\nStatus: 525\nURL: https://eth.llamarpc.com/\nRequest body: {\"method\":\"eth_call\",\"params\":[{\"data\":\"0xa147284400000000000000000000000000000000000000000000000000000000000000600000000"
+    },
+    {
+      "rpc": "https://ethereum-rpc.publicnode.com",
+      "ok": true,
+      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+      "latencyMs": 576,
+      "error": null
+    }
+  ],
+  "workingRpc": "https://ethereum-rpc.publicnode.com",
+  "names": [
+    {
+      "name": "stockpilotmarkets.eth",
+      "label": "stockpilotmarkets",
+      "resolvedAddress": null,
+      "v1Available": true,
+      "v2Available": true,
+      "v1RentPriceWei": "2999742022189442",
+      "v2RegisterPriceUsdc": {
+        "base": "8.000021",
+        "premium": "0"
+      },
+      "error": null
+    },
+    {
+      "name": "stockpilot-markets.eth",
+      "label": "stockpilot-markets",
+      "resolvedAddress": null,
+      "v1Available": true,
+      "v2Available": true,
+      "v1RentPriceWei": "2999742022189442",
+      "v2RegisterPriceUsdc": {
+        "base": "8.000021",
+        "premium": "0"
+      },
+      "error": null
+    },
+    {
+      "name": "stockpilotagent.eth",
+      "label": "stockpilotagent",
+      "resolvedAddress": null,
+      "v1Available": true,
+      "v2Available": true,
+      "v1RentPriceWei": "2999742022189442",
+      "v2RegisterPriceUsdc": {
+        "base": "8.000021",
+        "premium": "0"
+      },
+      "error": null
+    }
+  ],
+  "v1RentPriceNote": "v1 rentPrice is wei (ETH-denominated, USD-pegged oracle). ENSv2 getRegisterPrice is USDC (6 decimals)."
+}
+
+--- summary ---
+vitalik.eth via https://eth.llamarpc.com: FAILED (HTTP request failed.
+
+Status: 525
+URL: https://eth.llamarpc.com/
+Request body: {"method":"eth_call","params":[{"data":"0xa147284400000000000000000000000000000000000000000000000000000000000000600000000)
+vitalik.eth via https://ethereum-rpc.publicnode.com: OK 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 in 576ms
+stockpilotmarkets.eth: resolved=null v1Available=true v2Available=true v1Price=0.002999742022189442 ETH/yr v2Price=$8.000021 + $0 premium USDC/yr
+stockpilot-markets.eth: resolved=null v1Available=true v2Available=true v1Price=0.002999742022189442 ETH/yr v2Price=$8.000021 + $0 premium USDC/yr
+stockpilotagent.eth: resolved=null v1Available=true v2Available=true v1Price=0.002999742022189442 ETH/yr v2Price=$8.000021 + $0 premium USDC/yr

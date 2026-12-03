@@ -1,5 +1,9 @@
 // Shared types for StockPilot.
 
+import type { AgentIdentity } from "./identity.js";
+
+export type { AgentIdentity };
+
 export interface ApiToken {
   contract_address: string;
   symbol: string;
@@ -60,6 +64,10 @@ export interface ExecutedTrade extends PlannedTrade {
   cycle: number;
   journalTx: string | null;
   journalStatus: "recorded" | "skipped" | "failed";
+  /** Day 4: the agent identity this trade is attributed to (planned
+   *  ENS name + wallet). Set by applyTrade; the on-chain journal entry
+   *  commits to it via the v2 reason prefix (see journal.ts). */
+  agentIdentity?: AgentIdentity;
 }
 
 export interface Decision {

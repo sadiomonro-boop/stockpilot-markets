@@ -10,12 +10,15 @@
 > Original StockPilot entry (Base Stocks Maxxing — Agentic Stock Finance):
 > research notes in [RESEARCH.md](RESEARCH.md).
 >
-> **Status — Day 3 verified (3 Dec 2026):** agent tests **58/58 pass**;
+> **Status — Day 4 verified (3 Dec 2026):** agent tests **73/73 pass**;
 > strategy v2 (liquidity-aware sizing, ≤1% price-impact cap) backtested
 > on the last 2 weeks of live StockPilot data — see [BACKTEST.md](BACKTEST.md):
 > window PnL −$141.05 (−1.45%), win rate 9.09% (1W/10L), max drawdown
 > 8.92%; the cap never bound a window trade (0/20, largest trade $237.82
-> vs the $347.53 cap). Live market snapshot runs (`npm run snapshot`):
+> vs the $347.53 cap). ENS identity prepared (not registered):
+> `stockpilotmarkets.eth` verified available, ~$8 USDC/year — see
+> [ENS-IDENTITY.md](ENS-IDENTITY.md). Live market snapshot runs
+> (`npm run snapshot`):
 > Uniswap v3 WETH/USDC 0.3% pool on Base Sepolia (4,125.07 USDC/WETH at
 > block 66706904) + 10/10 Chainlink NAV stock quotes. Full evidence:
 > [FEASIBILITY.md](FEASIBILITY.md) · design: [ARCHITECTURE.md](ARCHITECTURE.md).
@@ -63,6 +66,24 @@ Everything below was built **during ETHGlobal Agentic Markets (3–10 Dec
   feedback form itself is **not yet submitted** (requires a browser
   session + the user's contact details — see BUILD-LOG Day 3);
   [FEEDBACK.md](FEEDBACK.md) and the prepared answers are ready.
+- **Day 4 — 3 Dec 2026:** ENS identity prepared — **not registered**
+  (costs real money, needs the user's approval). Live lookup retry
+  resolved: `vitalik.eth` → `0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045`
+  in 675 ms via `ethereum-rpc.publicnode.com` (the Day-1 failure was
+  the RPC, not the code; `eth.llamarpc.com` failed with HTTP 525).
+  Primary candidate **`stockpilotmarkets.eth` verified available** on
+  both ENS registrars, quoted **$8.00 USDC/year** (ENSv2, + mainnet
+  gas) — full preparation, text records, and registration steps:
+  [ENS-IDENTITY.md](ENS-IDENTITY.md). Identity wired into the code
+  (`agent/src/identity.ts`): every market snapshot and every executed
+  trade carries `agentIdentity` (planned ENS name + agent wallet
+  `0xF34c…1F4c`); strategy hash
+  `0xc8f67199…df46` is the value the `strategy` text record will
+  carry. **TradeJournal v2 decision: metadata-only, no redeploy** —
+  the v2 entry format (`[stockpilotmarkets.eth] <reason>`, hashed
+  on-chain as `reasonHash`) works with the deployed v1 contract, so
+  the 30 live entries stand and no contract was written or deployed.
+  Tests grew 58 → **73/73 pass**.
 
 # StockPilot — research-to-portfolio agent for tokenized stocks
 

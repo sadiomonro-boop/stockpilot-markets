@@ -14,8 +14,10 @@
 // snapshot instead of getting an exception.
 //
 // Snapshot interface (what Day 3's strategy extension consumes):
-//   MarketSnapshot { version, generatedAt, chainIds, pool, priceImpact,
-//                    stocks, baseBlockNumber, warnings }
+//   MarketSnapshot { version, generatedAt, agentIdentity, chainIds,
+//                    pool, priceImpact, stocks, baseBlockNumber, warnings }
+//   - agentIdentity: the planned ENS identity (Day 4) — the agent this
+//     snapshot belongs to; ensStatus is "planned" until registered.
 //   - pool: one PoolSnapshot (deepest readable WETH/USDC pool) or null.
 //   - priceImpact: [{ notionalUsd, spotPriceUsdcPerWeth,
 //     executionPriceUsdcPerWeth, amountOutWeth, impactPct }] for a
@@ -34,6 +36,8 @@ import {
   UNIVERSE,
 } from "./config.js";
 import { buildQuotes, fetchChainlinkNavs, fetchTokenList } from "./data.js";
+import { agentIdentity } from "./identity.js";
+import type { AgentIdentity } from "./identity.js";
 import type { PriceSource } from "./types.js";
 
 // ---------------------------------------------------------------------------
@@ -137,6 +141,10 @@ export interface MarketSnapshot {
   version: 1;
   /** ISO timestamp of the snapshot build. */
   generatedAt: string;
+  /** Day 4: the agent this snapshot belongs to (planned ENS name +
+   *  wallet). The ENS name is "planned" until registered — see
+   *  ENS-IDENTITY.md. */
+  agentIdentity: AgentIdentity;
   chainIds: { base: 8453; baseSepolia: 84532 };
   /** Deepest readable WETH/USDC pool, or null when every Sepolia read
    *  failed (see warnings). */
@@ -289,6 +297,7 @@ export function assembleSnapshot(input: {
   return {
     version: 1,
     generatedAt: input.generatedAt ?? new Date().toISOString(),
+    agentIdentity: agentIdentity(),
     chainIds: { base: 8453, baseSepolia: SEPOLIA_CHAIN_ID },
     pool: input.pool,
     priceImpact,
