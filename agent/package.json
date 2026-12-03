@@ -6,7 +6,7 @@
     "@uniswap/v3-sdk": "^3.31.11",
     "viem": "^2.57.0"
   },
-  "description": "StockPilot \u2014 deterministic research-to-portfolio paper-trading agent for Coinbase tokenized stocks (B20) on Base. Paper trades only; no real money.",
+  "description": "StockPilot — deterministic research-to-portfolio paper-trading agent for Coinbase tokenized stocks (B20) on Base. Paper trades only; no real money.",
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typescript": "^5.9.0"
@@ -27,7 +27,8 @@
     "swap:prep": "npm run build && node dist/src/swap-prep.js",
     "ens:check": "npm run build && node dist/src/ens-check-day4.js",
     "hedera:keygen": "npm run build && node dist/src/hedera-keygen.js",
-    "mirror": "npm run build && node dist/src/mirror.js"
+    "mirror": "npm run build && node dist/src/mirror.js",
+    "exec:keygen": "npm run build && node dist/src/exec-keygen.js"
   },
   "type": "module",
   "version": "1.0.0"
