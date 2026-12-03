@@ -16,5 +16,7 @@ table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14p
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; }
 th { background: #f3f4f6; font-weight: 600; }
 .mono { font-size: 15px; word-break: break-all; }
+#ens-name { font-size: 19px; word-break: break-all; }
+#agent-id { word-break: break-all; }
 h3 { margin-top: 20px; font-size: 16px; }
 ol li { margin-bottom: 6px; line-height: 1.5; }
