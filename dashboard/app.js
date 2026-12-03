@@ -37,7 +37,11 @@ async function main() {
     el("agent-id").textContent = "Agent ID: " + id.agentId + " · Journal: " + id.journalContract;
     el("strategy-hash").textContent = id.strategyHash.slice(0, 18) + "…" + id.strategyHash.slice(-6);
   }
-  el("liq-cap").textContent = state.liquidityCapUsd != null ? usd(state.liquidityCapUsd) : "n/a (pool unavailable)";
+  el("liq-cap").textContent = state.liquidityCapUsd != null
+    ? usd(state.liquidityCapUsd)
+    : (state.marketSnapshot && state.marketSnapshot.poolAvailable
+      ? "n/a — no trade hit the cap this cycle"
+      : "n/a (pool unavailable)");
 
   // Latest market snapshot (Day 2/5): pool, price impact, NAV quotes.
   const snapEl = el("snapshot");

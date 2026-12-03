@@ -291,6 +291,10 @@ async function main(): Promise<void> {
   const dashboardData = buildDashboardData(result.state, snapshot, {
     journalAddress: deployment?.address ?? null,
     explorer: SEPOLIA_EXPLORER,
+    // Pass the cap explicitly: parsing it back out of the decision
+    // notes fails on cycles where no trade hit the cap (e.g. cycle 2,
+    // where the turnover cap bound instead of the liquidity cap).
+    liquidityCapUsd: result.maxNotionalUsd,
   });
   writeFileSync(
     DASHBOARD_STATE_PATH,
