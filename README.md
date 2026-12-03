@@ -10,16 +10,17 @@
 > Original StockPilot entry (Base Stocks Maxxing — Agentic Stock Finance):
 > research notes in [RESEARCH.md](RESEARCH.md).
 >
-> **Status — Day 7 (3 Dec 2026):** agent tests **114/114 pass**;
+> **Status — Day 7 (3 Dec 2026):** agent tests **119/119 pass**;
 > the paper-trading loop runs end to end (`npm run cycle`, see below)
 > with a determinism self-check; the live demo dashboard is deployed at
 > **https://sadiomonro-boop.github.io/stockpilot-markets/**; the first
 > real testnet swap is **executed and verified on-chain** (see below);
 > the demo video (2 min 36 s, TTS narration, no camera) is ready for
 > the submission form (`stockpilot-markets-demo.mp4`).
-> The Hedera HCS mirror is **code-complete, live run pending** — the
-> testnet account (`0.0.11708454`) is funded with 100 testnet HBAR and
-> a retry is in progress (see [HEDERA-MIRROR.md](HEDERA-MIRROR.md)); a Hedera
+> The Hedera HCS mirror is **LIVE**: topic
+> [`0.0.11709561`](https://hashscan.io/testnet/topic/0.0.11709561),
+> **20/20** journal entries mirrored and verified on the mirror node
+> (see [HEDERA-MIRROR.md](HEDERA-MIRROR.md)); a Hedera
 > testnet DeFi action (1-HBAR → SAUCE on SaucerSwap V2) is **executed
 > and verified on-chain** — see [HEDERA-DEFI-SWAP.md](HEDERA-DEFI-SWAP.md)
 > (assessed first in [HEDERA-DEFI-ASSESSMENT.md](HEDERA-DEFI-ASSESSMENT.md)).
@@ -69,9 +70,11 @@
 > Honest note: this is an execution proof, NOT a portfolio trade and NOT
 > revenue — Hedera testnet has no B20 tokenized stocks. It was sent as a
 > raw EVM transaction via the testnet JSON-RPC relay because the Hedera
-> gRPC nodes are unreachable from this VM (TCP connects, every query
-> times out / the egress path resets the HTTP/2 stream); same router,
-> same calldata, same account — only the transport differs. Full proof:
+> gRPC path had not been proven from this VM at the time (balance
+> queries returned BUSY on every testnet node; submits were later
+> proven to work for the HCS mirror — see
+> [HEDERA-MIRROR.md](HEDERA-MIRROR.md)); same router, same calldata,
+> same account — only the transport differs. Full proof:
 > [HEDERA-DEFI-SWAP.md](HEDERA-DEFI-SWAP.md) (record:
 > `agent/data/hedera-defi-swap.json`).
 
@@ -163,14 +166,19 @@ Everything below was built **during ETHGlobal Agentic Markets (3–10 Dec
   `reasonHash` the TradeJournal stores, so the Hedera trail and the
   Base Sepolia trail cross-check — full design + a real example
   message: [HEDERA-MIRROR.md](HEDERA-MIRROR.md). **Live mirror
-  PENDING, honestly:** the throwaway testnet keypair is generated
-  (mode 600, project-only, no user wallet) and the runner collected
-  the 20 Day-5 entries, but the faucet step is blocked — the Hedera
-  faucet sits behind a Cloudflare bot challenge (`curl` gets HTTP
-  403) and needs a browser session to paste the EVM address; the
-  runner fails cleanly with the exact network error
-  (`INVALID_ACCOUNT_ID`) and records nothing fake. One browser step
-  unblocks it. Also assessed that day — and **executed after Day 6** (see
+  EXECUTED + VERIFIED 3 Dec ~12:40 WIB:** topic
+  [`0.0.11709561`](https://hashscan.io/testnet/topic/0.0.11709561),
+  **20/20** Day-5 entries mirrored (sequences 1–20), every reasonHash
+  on the topic matching the journal entries and the state file
+  (`agent/data/hedera-mirror.json`); total mirror cost 0.2338 testnet
+  HBAR (topic create 0.199 HBAR). Transport, proven live: there is NO
+  HCS precompile, so the mirror cannot go through the JSON-RPC relay
+  (official Hedera docs: system contracts are only HTS 0x167,
+  Exchange Rate 0x168, PRNG 0x169) — submits go through the Hedera SDK
+  over gRPC (which works; only the balance query returns BUSY), reads
+  go through the mirror-node REST API. The throwaway testnet keypair
+  (mode 600, project-only, no user wallet) was funded with 100
+  testnet HBAR by the user from his phone. Also assessed that day — and **executed after Day 6** (see
   the executed-swap paragraph above): a real Hedera DeFi
   action for "Smartest DeFi Agent" — a 1-HBAR → SAUCE swap on
   SaucerSwap V2 testnet, **1.56024349 testnet HBAR total fees** (< 5;
@@ -219,9 +227,9 @@ Everything below was built **during ETHGlobal Agentic Markets (3–10 Dec
   the swap receipt. README status updated to Day 7; the stale Day-3
   line is fixed (Uniswap feedback form submitted 3 Dec 09:43 WIB);
   the dashboard "How it works" step 6 now records the executed swap
-  instead of the pre-swap preview. Hedera HCS mirror still pending:
-  testnet account `0.0.11708454` funded with 100 testnet HBAR, live
-  run retry in progress — no topic ID claimed. The Hedera DeFi swap
+  instead of the pre-swap preview. Hedera HCS mirror: the live run
+  landed after this build (topic `0.0.11709561`, 20/20 entries —
+  see the Day-6 bullet above). The Hedera DeFi swap
   (1 HBAR → SAUCE) runs under a separate coordinator and is not part
   of this video or README update.
 

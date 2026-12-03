@@ -1,9 +1,14 @@
 # Hedera HCS Mirror — StockPilot Markets trade journal
 
-**Status (3 Dec 2026): code complete, live mirror PENDING a funded
-testnet account.** Nothing below is faked: no topic exists yet, no
-message has been submitted, no sequence number is claimed. The exact
-blocker and the one step that unblocks it are in §Status.
+**Status (3 Dec 2026): LIVE — 20/20 journal entries mirrored and
+verified.** Topic
+[`0.0.11709561`](https://hashscan.io/testnet/topic/0.0.11709561)
+(memo "StockPilot Markets - trade journal mirror"), sequences 1–20,
+every reasonHash on the topic matching the journal entries
+(`agent/data/cycle-1.json` + `cycle-2.json`) and the state file
+(`agent/data/hedera-mirror.json`). Total cost 0.2338 testnet HBAR for
+the 20 messages (topic create 0.199 HBAR). Nothing is faked: the
+transport finding and the exact verification are in §Status.
 
 ## What it is
 
@@ -70,61 +75,88 @@ same agent (`stockpilotmarkets.eth`, planned ENS name).
   account by the ID in the key file, so update the file with the
   numeric ID if the faucet reports one).
 
-## Status — live mirror PENDING (exact blocker)
+## Status — LIVE (3 Dec ~12:40 WIB), 20/20 verified
 
-`npm run mirror` was run 3 Dec 2026 ~09:45 WIB. It collected the 20
-journal entries from `agent/data/cycle-1.json` + `cycle-2.json`,
-then stopped cleanly at the balance check with the network's exact
-error:
+The mirror ran live 3 Dec 2026 and is verified by an independent
+read-back (not the runner's word): the public mirror node returns 20
+messages on topic `0.0.11709561`, sequences 1–20, each a valid trade
+message (`v: 1`, `kind: "trade"`, `agent: "stockpilotmarkets.eth"`,
+66-char `reasonHash`), and the sorted reasonHash set on the topic
+equals the sorted set in `agent/data/hedera-mirror.json` and in the
+journal files — 20 = 20 = 20. First consensus timestamp
+1796275602.225883251, last 1796275628.498788921. Operator balance
+after the run: 97.00699395 testnet HBAR.
 
-```
-MIRROR BLOCKED — operator account 0.0.a9d58949fec8bf411307fddd665108ef69433f3e cannot be read:
-  transaction 0.0.0@1796265872.605673148 failed precheck with status INVALID_ACCOUNT_ID against node account id 0.0.5
-```
+**How it got unblocked.** The user claimed 100 testnet HBAR from his
+phone on the Hedera faucet (3 Dec ~10:07 WIB); account
+`0.0.11708454` was created with the grant. The original blocker was
+not funding but transport: the SDK's balance query returned BUSY on
+every testnet node from this VM (probed 3 Dec, 10 attempts, all
+BUSY), and the 12:30 WIB retry cron was removed because a blind
+re-run would fail the same way.
 
-`INVALID_ACCOUNT_ID` means the account does not exist on testnet
-yet — the faucet step has not been done. The faucet itself cannot be
-driven from this VM: `https://faucet.hedera.com` (and
-`portal.hedera.com`) sit behind a Cloudflare "Just a moment..."
-bot challenge — `curl` gets HTTP 403 with the challenge page, and
-the form needs a browser session. (The Hedera testnet gRPC/mirror-node
-APIs themselves work fine from this VM — the balance query above
-reached a testnet node and got a real precheck answer.)
+**The transport finding (checked against the official Hedera docs,
+docs.hedera.com/evm/development/deploying, 3 Dec): there is NO HCS
+precompile.** Hedera's system contracts as precompiles are only HTS
+`0x167`, Exchange Rate `0x168`, PRNG `0x169` — HCS has no EVM entry
+point, so the mirror CANNOT be submitted through the testnet
+JSON-RPC relay the way the DeFi swap was. The working split, proven
+live in this run:
 
-**The one step that unblocks it** (browser session or the user from
-his phone, ~1 minute, free):
+- **Submits** (topic create, message submit) go through the Hedera
+  SDK over gRPC — a probe `TopicCreateTransaction` reached the
+  network and returned receipt SUCCESS with topic ID `0.0.11709561`
+  (tx `0.0.11708454@1796275227.859957495`). Submits work; only the
+  balance query is BUSY.
+- **Reads** (operator balance, topic read-back) go through the public
+  mirror-node REST API, never gRPC — `agent/src/hedera-mirror.ts`
+  now reads the balance via
+  `/api/v1/accounts/<id>` (`readOperatorBalanceTinybarsRest`) and
+  resolves the key file's alias-form account ID
+  (`0.0.a9d5...`) to the numeric `0.0.11708454` via the same API
+  (`resolveOperatorAccountId`, in the runner before the submitter is
+  built). Sequence numbers come from the submit receipt with a
+  mirror-node read-back fallback (match by reasonHash), so a BUSY
+  receipt query can never leave a submitted message unrecorded.
 
-1. Open https://faucet.hedera.com
-2. Paste the EVM address `0xa9d58949fec8bf411307fddd665108ef69433f3e`
-   and click **RECEIVE 100 TESTNET HBAR** (auto-creates the account
-   with 100 testnet HBAR; no login needed per the Hedera docs).
-3. Re-run `npm run mirror` in `agent/` — it creates the topic,
-   submits the 20 messages, verifies them on the mirror node, and
-   writes `agent/data/hedera-mirror.json` + the HashScan links.
+One timing note from the run: the first `npm run mirror` submitted
+all 20 messages but its final verification read the topic before the
+mirror node had caught up with sequence 20 and exited 1 — the state
+file already held all 20 entries, so a re-run 20 s later verified
+20/20 with 0 new submits. The runner is idempotent; a re-run never
+re-submits a recorded entry.
+
+History (kept for the record): the first `npm run mirror`
+(3 Dec ~09:45 WIB) stopped cleanly at the balance check with
+`INVALID_ACCOUNT_ID` — the account did not exist yet because the
+faucet step had not been done. The faucet cannot be driven from this
+VM (`https://faucet.hedera.com` sits behind a Cloudflare bot
+challenge; `curl` gets HTTP 403), so the claim was the user's one
+phone step.
 
 ## Cost (testnet HBAR only, $0 real money)
 
-| Step | Published fee | This mirror |
+| Step | Published fee | This mirror (actual, 3 Dec) |
 | --- | --- | --- |
-| Topic create (once) | ~$0.02 | 1× |
-| ConsensusSubmitMessage | $0.0008/message (Hedera fee schedule, Jan 2026) | 20× ≈ $0.016 |
+| Topic create (once) | ~$0.02 | 0.199 HBAR (100 → 97.2408 after create) |
+| ConsensusSubmitMessage | $0.0008/message (Hedera fee schedule, Jan 2026) | 20× = 0.2338 HBAR total (~0.0117/message) |
 | Faucet grant | free | 100 testnet HBAR |
 
-At the live testnet HBAR price the SaucerSwap test API reported
-3 Dec 2026 ($0.0500492/HBAR), the whole mirror costs well under
-1 testnet HBAR.
+Operator balance after the run: 97.00699395 testnet HBAR.
 
 ## Files
 
 - `agent/src/hedera-mirror.ts` — message build, digest, topic-ID
-  validation, HashScan/mirror-node URLs, SDK submitter, mirror-node
+  validation, HashScan/mirror-node URLs, SDK submitter (submits via
+  gRPC, balance + alias resolution via mirror-node REST), mirror-node
   read-back.
 - `agent/src/mirror.ts` — runner (`npm run mirror`).
 - `agent/src/hedera-keygen.ts` — throwaway keypair generator
   (`npm run hedera:keygen`).
 - `agent/test/hedera-mirror.test.ts` — message build, digest, URL
-  builders, mocked topic plumbing (8 tests).
+  builders, REST balance/alias-resolution (stubbed fetch), mocked
+  topic plumbing (13 tests).
 - `agent/test/e2e.test.ts` — snapshot → cycle → dashboard →
   mirror-message pipeline, live-pool + null-pool paths (3 tests).
-- `agent/data/hedera-mirror.json` — mirror state (created on the
-  first successful run; does not exist yet).
+- `agent/data/hedera-mirror.json` — mirror state (topic
+  `0.0.11709561`, 20 entries, sequences 1–20).

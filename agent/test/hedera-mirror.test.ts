@@ -1,8 +1,9 @@
 // Tests for the Day-6 Hedera HCS mirror (hedera-mirror.ts). All pure and
 // offline except readTopicMessages, which is NOT tested here (it hits
-// the public mirror node — the runner verifies read-back live). The
-// live submit path is tested through a fake MirrorSubmitter: no key,
-// no network, no transaction.
+// the public mirror node — the runner verifies read-back live), and
+// readOperatorBalanceTinybarsRest, which is tested here with a stubbed
+// global fetch (still no network). The live submit path is tested
+// through a fake MirrorSubmitter: no key, no network, no transaction.
 // Run with: npm test
 
 import test from "node:test";
@@ -13,9 +14,14 @@ import {
   buildMirrorMessage,
   hashscanMessageUrl,
   hashscanTopicUrl,
+  mirrorNodeAccountUrl,
   mirrorNodeTopicMessagesUrl,
+  parseAccountBalanceTinybars,
   parseMirrorMessage,
+  parseNumericAccountId,
   parseTopicId,
+  readOperatorBalanceTinybarsRest,
+  resolveOperatorAccountId,
 } from "../src/hedera-mirror.js";
 import type {
   MirrorSubmitter,
@@ -204,4 +210,99 @@ test("topic plumbing (mocked): zero balance is visible before any submit", async
   // the plumbing level: no submit call was made).
   assert.equal(fake.submitted.length, 0);
   fake.close();
+});
+
+test("mirrorNodeAccountUrl: exact, testnet, rejects bad account IDs", () => {
+  assert.equal(
+    mirrorNodeAccountUrl("0.0.11708454"),
+    "https://testnet.mirrornode.hedera.com/api/v1/accounts/0.0.11708454",
+  );
+  assert.throws(() => mirrorNodeAccountUrl("bogus"), TypeError);
+  assert.throws(() => mirrorNodeAccountUrl("0.0"), TypeError);
+  assert.throws(() => mirrorNodeAccountUrl("11708454"), TypeError);
+});
+
+test("parseAccountBalanceTinybars: parses the mirror-node shape, rejects malformed reads", () => {
+  assert.equal(
+    parseAccountBalanceTinybars({ balance: { balance: 9724075418 } }),
+    9724075418n,
+  );
+  assert.equal(parseAccountBalanceTinybars({ balance: { balance: 0 } }), 0n);
+  assert.throws(() => parseAccountBalanceTinybars(null), TypeError);
+  assert.throws(() => parseAccountBalanceTinybars({}), TypeError);
+  assert.throws(() => parseAccountBalanceTinybars({ balance: {} }), TypeError);
+  assert.throws(
+    () => parseAccountBalanceTinybars({ balance: { balance: "9724075418" } }),
+    TypeError,
+  );
+  assert.throws(
+    () => parseAccountBalanceTinybars({ balance: { balance: 1.5 } }),
+    TypeError,
+  );
+  assert.throws(
+    () => parseAccountBalanceTinybars({ balance: { balance: -1 } }),
+    TypeError,
+  );
+});
+
+test("readOperatorBalanceTinybarsRest: reads via stubbed fetch (offline), throws on HTTP error", async () => {
+  const realFetch = globalThis.fetch;
+  const seenUrls: string[] = [];
+  try {
+    (globalThis as unknown as { fetch: unknown }).fetch = async (url: string) => {
+      seenUrls.push(url);
+      return {
+        ok: true,
+        json: async () => ({ balance: { balance: 9724075418 } }),
+      };
+    };
+    const balance = await readOperatorBalanceTinybarsRest("0.0.11708454");
+    assert.equal(balance, 9724075418n);
+    assert.deepEqual(seenUrls, [
+      "https://testnet.mirrornode.hedera.com/api/v1/accounts/0.0.11708454",
+    ]);
+
+    (globalThis as unknown as { fetch: unknown }).fetch = async () => ({
+      ok: false,
+      status: 404,
+    });
+    await assert.rejects(
+      () => readOperatorBalanceTinybarsRest("0.0.11708454"),
+      /HTTP 404/,
+    );
+  } finally {
+    (globalThis as unknown as { fetch: unknown }).fetch = realFetch;
+  }
+});
+
+test("parseNumericAccountId: parses the mirror-node shape, rejects malformed reads", () => {
+  assert.equal(parseNumericAccountId({ account: "0.0.11708454" }), "0.0.11708454");
+  assert.equal(parseNumericAccountId({ account: "  0.0.7  " }), "0.0.7");
+  assert.throws(() => parseNumericAccountId(null), TypeError);
+  assert.throws(() => parseNumericAccountId({}), TypeError);
+  assert.throws(() => parseNumericAccountId({ account: "bogus" }), TypeError);
+  assert.throws(() => parseNumericAccountId({ account: "0.0.abc" }), TypeError);
+});
+
+test("resolveOperatorAccountId: numeric passes through untouched (no fetch); alias resolves via stubbed fetch", async () => {
+  const realFetch = globalThis.fetch;
+  let fetchCalls = 0;
+  try {
+    (globalThis as unknown as { fetch: unknown }).fetch = async () => {
+      fetchCalls += 1;
+      return {
+        ok: true,
+        json: async () => ({ account: "0.0.11708454" }),
+      };
+    };
+    assert.equal(await resolveOperatorAccountId("0.0.11708454"), "0.0.11708454");
+    assert.equal(fetchCalls, 0, "numeric ID must not hit the network");
+    assert.equal(
+      await resolveOperatorAccountId("0.0.a9d58949fec8bf411307fddd665108ef69433f3e"),
+      "0.0.11708454",
+    );
+    assert.equal(fetchCalls, 1, "alias ID must resolve via one mirror-node read");
+  } finally {
+    (globalThis as unknown as { fetch: unknown }).fetch = realFetch;
+  }
 });

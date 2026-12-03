@@ -32,6 +32,7 @@ import {
   hashscanTopicUrl,
   MIRROR_TOPIC_MEMO,
   readTopicMessages,
+  resolveOperatorAccountId,
 } from "./hedera-mirror.js";
 import type { MirrorTradeInput } from "./hedera-mirror.js";
 import type { MirrorSubmitter } from "./hedera-mirror.js";
@@ -162,7 +163,11 @@ async function main(): Promise<void> {
 
   const inputs = collectMirrorInputs();
   console.log(`\n=== Hedera HCS mirror (testnet) ===\n`);
-  console.log(`Operator (throwaway testnet account): ${key.accountId}`);
+  // The key file stores the alias form (0.0.a9d5...); the network and
+  // every ID check use the numeric form — resolve it via the mirror
+  // node (REST, no gRPC) before anything else touches the network.
+  const operatorAccountId = await resolveOperatorAccountId(key.accountId);
+  console.log(`Operator (throwaway testnet account): ${operatorAccountId}`);
   console.log(`Journal entries to mirror: ${inputs.length}`);
 
   const prior = loadMirrorState();
@@ -172,7 +177,7 @@ async function main(): Promise<void> {
   if (prior?.topicId) console.log(`Topic (from state): ${prior.topicId} — ${hashscanTopicUrl(prior.topicId)}`);
 
   const submitter: MirrorSubmitter = createHederaMirrorSubmitter(
-    key.accountId,
+    operatorAccountId,
     key.privateKeyDer,
   );
   try {
@@ -184,7 +189,7 @@ async function main(): Promise<void> {
       balanceTinybars = await submitter.getOperatorBalanceTinybars();
     } catch (err) {
       console.error(
-        `\nMIRROR BLOCKED — operator account ${key.accountId} cannot be read:\n` +
+        `\nMIRROR BLOCKED — operator account ${operatorAccountId} cannot be read:\n` +
           `  ${err instanceof Error ? err.message : String(err)}\n` +
           `This means the faucet step has not been done yet: paste the EVM address\n` +
           `  0x${key.evmAddress}\n` +
@@ -196,7 +201,7 @@ async function main(): Promise<void> {
     console.log(`Operator balance: ${(Number(balanceTinybars) / 1e8).toFixed(4)} testnet HBAR`);
     if (balanceTinybars <= 0n) {
       console.error(
-        `\nMIRROR BLOCKED — operator account ${key.accountId} has 0 testnet HBAR.\n` +
+        `\nMIRROR BLOCKED — operator account ${operatorAccountId} has 0 testnet HBAR.\n` +
           `Fund it at https://faucet.hedera.com with EVM address 0x${key.evmAddress}, then re-run.`,
       );
       process.exit(1);
@@ -215,7 +220,7 @@ async function main(): Promise<void> {
       network: "hedera-testnet",
       topicId,
       topicMemo: MIRROR_TOPIC_MEMO,
-      operatorAccountId: key.accountId,
+      operatorAccountId,
       entries: [],
     };
     state.topicId = topicId;
