@@ -76,7 +76,7 @@
       <li>Targets equal weights tilted by score, capped at 20% per position, 25% turnover per cycle, 5% cash reserve.</li>
       <li><strong>Strategy v2 (this event):</strong> every trade is additionally sized from live Uniswap v3 pool liquidity on Base Sepolia — no trade may exceed the notional whose estimated price impact reaches 1% (see the liquidity cap above); when the pool is unreadable the agent falls back to the v1 fixed-size rule with a warning.</li>
       <li>Fills paper trades at NAV, logs every decision with its reasons, and mirrors each trade to the Sepolia TradeJournal (v2 entries carry the agent's ENS name in the reason string, hashed on-chain as <code>reasonHash</code>).</li>
-      <li>Execution proof in progress: the first real testnet swap (WETH → USDC via the Uniswap Universal Router) is prepared in <a href="https://github.com/sadiomonro-boop/stockpilot-markets/blob/master/EXECUTION-PLAN.md" target="_blank" rel="noopener">EXECUTION-PLAN.md</a> — preview only, not yet executed.</li>
+      <li>Execution proof: the first real testnet swap — 0.002 WETH → 8.423671 USDC via the Uniswap Universal Router on Base Sepolia, <a href="https://sepolia.basescan.org/tx/0x79f4686a78e7c269cab8e7e83ca4bf4ece164a72fa163e7f6b6591a8b662e699" target="_blank" rel="noopener">tx 0x79f4686a…62e699, block 66740128</a> (see <a href="https://github.com/sadiomonro-boop/stockpilot-markets/blob/master/EXECUTION-PLAN.md" target="_blank" rel="noopener">EXECUTION-PLAN.md</a>).</li>
     </ol>
     <p class="muted">Paper trading only. This agent does not trade real stocks, hold real funds, or give investment advice. Not available to US users.</p>
   </section>

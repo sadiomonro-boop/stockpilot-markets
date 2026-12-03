@@ -10,13 +10,16 @@
 > Original StockPilot entry (Base Stocks Maxxing — Agentic Stock Finance):
 > research notes in [RESEARCH.md](RESEARCH.md).
 >
-> **Status — Day 6 (3 Dec 2026):** agent tests **97/97 pass**;
+> **Status — Day 7 (3 Dec 2026):** agent tests **97/97 pass**;
 > the paper-trading loop runs end to end (`npm run cycle`, see below)
 > with a determinism self-check; the live demo dashboard is deployed at
 > **https://sadiomonro-boop.github.io/stockpilot-markets/**; the first
-> real testnet swap is **executed and verified on-chain** (see below).
-> The Hedera HCS mirror is **code-complete, live run pending** the one
-> faucet step (see [HEDERA-MIRROR.md](HEDERA-MIRROR.md)); a Hedera
+> real testnet swap is **executed and verified on-chain** (see below);
+> the demo video (2 min 36 s, TTS narration, no camera) is ready for
+> the submission form (`stockpilot-markets-demo.mp4`).
+> The Hedera HCS mirror is **code-complete, live run pending** — the
+> testnet account (`0.0.11708454`) is funded with 100 testnet HBAR and
+> a retry is in progress (see [HEDERA-MIRROR.md](HEDERA-MIRROR.md)); a Hedera
 > testnet DeFi action (1-HBAR → SAUCE on SaucerSwap V2) is assessed
 > feasible and cheap, not executed — see
 > [HEDERA-DEFI-ASSESSMENT.md](HEDERA-DEFI-ASSESSMENT.md). Strategy v2
@@ -92,9 +95,10 @@ Everything below was built **during ETHGlobal Agentic Markets (3–10 Dec
   metric because the cap never bound a window trade (0/20); the one
   honest v2 cost is slower initial deployment (allocation drip-fed over
   4 cycles instead of 1). Tests grew 37 → **58/58 pass**. The Uniswap
-  feedback form itself is **not yet submitted** (requires a browser
-  session + the user's contact details — see BUILD-LOG Day 3);
-  [FEEDBACK.md](FEEDBACK.md) and the prepared answers are ready.
+  feedback form was **submitted 3 Dec 2026, 09:43 WIB** (confirmation
+  on page: "Thanks for sharing your feedback"); [FEEDBACK.md](FEEDBACK.md)
+  is the feedback as submitted — the Uniswap prize requirement
+  (FEEDBACK.md + form) is complete.
 - **Day 4 — 3 Dec 2026:** ENS identity prepared — **not registered**
   (costs real money, needs the user's approval). Live lookup retry
   resolved: `vitalik.eth` → `0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045`
@@ -189,6 +193,19 @@ Everything below was built **during ETHGlobal Agentic Markets (3–10 Dec
   (`agent/test/swap-calldata.test.ts`). Records:
   `agent/data/swap-preview.json` + `agent/data/executed-swap.json`.
   Tests grew 94 → **97/97 pass**.
+- **Day 7 — 3 Dec 2026:** demo video + submission polish. Demo video
+  (2 min 36 s, TTS narration, no camera, no music) covers the dashboard
+  tour, the paper loop (Cycles 1–2), the executed swap proof, and the
+  honest limits — file `stockpilot-markets-demo.mp4`, built with a local
+  Piper voice + ffmpeg slideshow of the Day-5 dashboard screenshots and
+  the swap receipt. README status updated to Day 7; the stale Day-3
+  line is fixed (Uniswap feedback form submitted 3 Dec 09:43 WIB);
+  the dashboard "How it works" step 6 now records the executed swap
+  instead of the pre-swap preview. Hedera HCS mirror still pending:
+  testnet account `0.0.11708454` funded with 100 testnet HBAR, live
+  run retry in progress — no topic ID claimed. The Hedera DeFi swap
+  (1 HBAR → SAUCE) runs under a separate coordinator and is not part
+  of this video or README update.
 
 # StockPilot — research-to-portfolio agent for tokenized stocks
 
