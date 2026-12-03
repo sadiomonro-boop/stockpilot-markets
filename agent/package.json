@@ -25,7 +25,9 @@
     "backtest": "npm run build && node dist/src/backtest.js",
     "cycle": "npm run build && node dist/src/cycle.js",
     "swap:prep": "npm run build && node dist/src/swap-prep.js",
-    "ens:check": "npm run build && node dist/src/ens-check-day4.js"
+    "ens:check": "npm run build && node dist/src/ens-check-day4.js",
+    "hedera:keygen": "npm run build && node dist/src/hedera-keygen.js",
+    "mirror": "npm run build && node dist/src/mirror.js"
   },
   "type": "module",
   "version": "1.0.0"

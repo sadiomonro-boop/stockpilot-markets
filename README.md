@@ -10,12 +10,17 @@
 > Original StockPilot entry (Base Stocks Maxxing — Agentic Stock Finance):
 > research notes in [RESEARCH.md](RESEARCH.md).
 >
-> **Status — Day 5 verified (3 Dec 2026):** agent tests **83/83 pass**;
+> **Status — Day 6 (3 Dec 2026):** agent tests **94/94 pass**;
 > the paper-trading loop runs end to end (`npm run cycle`, see below)
 > with a determinism self-check; the live demo dashboard is deployed at
 > **https://sadiomonro-boop.github.io/stockpilot-markets/**; the first
 > real testnet swap is **prepared, not executed** (unsigned preview +
-> step-by-step plan: [EXECUTION-PLAN.md](EXECUTION-PLAN.md)). Strategy v2
+> step-by-step plan: [EXECUTION-PLAN.md](EXECUTION-PLAN.md)). The Hedera
+> HCS mirror is **code-complete, live run pending** the one faucet step
+> (see [HEDERA-MIRROR.md](HEDERA-MIRROR.md)); a Hedera testnet DeFi
+> action (1-HBAR → SAUCE on SaucerSwap V2) is assessed feasible and
+> cheap, not executed — see
+> [HEDERA-DEFI-ASSESSMENT.md](HEDERA-DEFI-ASSESSMENT.md). Strategy v2
 > (liquidity-aware sizing, ≤1% price-impact cap) backtested on the last
 > 2 weeks of live StockPilot data — see [BACKTEST.md](BACKTEST.md):
 > window PnL −$141.05 (−1.45%), win rate 9.09% (1W/10L), max drawdown
@@ -112,6 +117,28 @@ Everything below was built **during ETHGlobal Agentic Markets (3–10 Dec
   allowance); the WETH→Permit2 approve is estimated at 46,341 gas.
   Tests grew 73 → **83/83 pass** (new: cycle determinism / null-pool
   fallback / journal-entry shape, dashboard data builder).
+- **Day 6 — 3 Dec 2026:** Hedera HCS mirror of the trade journal
+  (`agent/src/hedera-mirror.ts` + `npm run mirror`): one HCS message
+  per journal entry on Hedera **testnet**, carrying the same
+  `reasonHash` the TradeJournal stores, so the Hedera trail and the
+  Base Sepolia trail cross-check — full design + a real example
+  message: [HEDERA-MIRROR.md](HEDERA-MIRROR.md). **Live mirror
+  PENDING, honestly:** the throwaway testnet keypair is generated
+  (mode 600, project-only, no user wallet) and the runner collected
+  the 20 Day-5 entries, but the faucet step is blocked — the Hedera
+  faucet sits behind a Cloudflare bot challenge (`curl` gets HTTP
+  403) and needs a browser session to paste the EVM address; the
+  runner fails cleanly with the exact network error
+  (`INVALID_ACCOUNT_ID`) and records nothing fake. One browser step
+  unblocks it. Also assessed (not executed): a real Hedera DeFi
+  action for "Smartest DeFi Agent" — a 1-HBAR → SAUCE swap on
+  SaucerSwap V2 testnet is **feasible and cheap** (< 5 testnet HBAR
+  total; live HBAR/SAUCE pool `0.0.2661057` verified via the testnet
+  API; HeliSwap is sunset since Oct 2025 and is not an option) —
+  [HEDERA-DEFI-ASSESSMENT.md](HEDERA-DEFI-ASSESSMENT.md). E2E test
+  of the full pipeline (snapshot → cycle → dashboard → mirror
+  message) with live-pool and null-pool paths. Tests grew 83 →
+  **94/94 pass**.
 
 # StockPilot — research-to-portfolio agent for tokenized stocks
 
@@ -164,6 +191,8 @@ npm test            # strategy + portfolio unit tests, API parsing (live)
 npm run backtest    # v1 vs v2 replay on the last 2 weeks of live data
 npm run cycle       # Day-5 loop: snapshot -> decide -> paper-trade -> journal entries (built, not sent) -> state + dashboard data
 npm run swap:prep   # Day-5 execution prep: unsigned Universal Router swap preview (NOT signed, NOT sent)
+npm run hedera:keygen # Day-6: generate the throwaway Hedera TESTNET keypair (mode 600, outside the repo)
+npm run mirror      # Day-6: mirror journal entries to Hedera HCS testnet (needs the funded testnet account — see HEDERA-MIRROR.md)
 npm run agent:once  # one full cycle: fetch -> decide -> trade -> journal
 npm run agent:report
 ```
