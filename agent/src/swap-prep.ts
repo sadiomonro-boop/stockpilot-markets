@@ -28,7 +28,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { writeFileSync } from "node:fs";
-import { createPublicClient, http, parseAbi } from "viem";
+import { createPublicClient, http, parseAbi, decodeAbiParameters, decodeFunctionData, parseAbiParameters } from "viem";
 import { baseSepolia } from "viem/chains";
 import { fetchBestPool, USDC_SEPOLIA, WETH_SEPOLIA, estimatePriceImpact } from "./market-data.js";
 import { AGENT_WALLET } from "./identity.js";
@@ -56,6 +56,58 @@ export const SWAP_SLIPPAGE_BPS = 50;
 export const SWAP_DEADLINE_SECONDS = 20 * 60;
 /** Universal Router version used for the preview (latest on Sepolia). */
 export const ROUTER_VERSION = "V2_1_2";
+
+/**
+ * The V3_SWAP_EXACT_IN input layout the deployed V2_1_2 router decodes:
+ * (recipient, amountIn, amountOutMinimum, path, payerIsUser,
+ * minHopPriceX36). The 6th field (per-hop minimum prices, empty =
+ * disabled) exists ONLY for router versions >= V2_1_1. The SDK
+ * defaults urVersion to V2_0 and OMITS the field unless urVersion is
+ * passed explicitly — and a 5-field input makes the V2_1_2 dispatcher
+ * read the path-length word as an array offset and revert with no
+ * reason data (found 3 Dec, Phase 2c: the first send attempt reverted
+ * exactly this way; the pool swap, the callback, and the Permit2 pull
+ * all simulate fine in isolation). This guard fails loudly instead of
+ * producing a defective preview: it decodes the built execute()
+ * calldata and asserts the 6-field shape plus the trade values.
+ * Both swap-prep (build time) and exec-swap send (send time) call it.
+ */
+export function assertV3SwapCalldataShape(
+  calldata: string,
+  expected: { recipient: string; amountInRaw: bigint; amountOutMinimumRaw: bigint },
+): void {
+  const { functionName, args } = decodeFunctionData({
+    abi: parseAbi([
+      "function execute(bytes commands, bytes[] inputs, uint256 deadline) external payable",
+    ]),
+    data: calldata as `0x${string}`,
+  });
+  if (functionName !== "execute") throw new Error(`swap calldata is not execute(): ${functionName}`);
+  const [commands, inputs] = args;
+  if (commands !== "0x00") throw new Error(`unexpected swap command: ${commands} (expect 0x00 V3_SWAP_EXACT_IN)`);
+  if (inputs.length !== 1) throw new Error(`unexpected swap inputs length: ${inputs.length} (expect 1)`);
+  // Six fields — a 5-field encoding throws here (offset out of range),
+  // which is exactly the defect this guard exists to catch.
+  const [recipient, amountIn, amountOutMin, path, payerIsUser, minHopPriceX36] =
+    decodeAbiParameters(
+      parseAbiParameters("address, uint256, uint256, bytes, bool, uint256[]"),
+      inputs[0] as `0x${string}`,
+    );
+  if ((recipient as string).toLowerCase() !== expected.recipient.toLowerCase()) {
+    throw new Error(`swap calldata recipient mismatch: ${recipient} (expect ${expected.recipient})`);
+  }
+  if ((amountIn as bigint) !== expected.amountInRaw) {
+    throw new Error(`swap calldata amountIn mismatch: ${amountIn} (expect ${expected.amountInRaw})`);
+  }
+  if ((amountOutMin as bigint) !== expected.amountOutMinimumRaw) {
+    throw new Error(`swap calldata amountOutMinimum mismatch: ${amountOutMin} (expect ${expected.amountOutMinimumRaw})`);
+  }
+  if ((path as string).length !== 2 + 43 * 2) {
+    throw new Error(`swap calldata path length mismatch: ${(path as string).length} chars (expect a single-hop 43-byte path)`);
+  }
+  if (payerIsUser !== true) throw new Error(`swap calldata payerIsUser is not true: ${payerIsUser}`);
+  if (!Array.isArray(minHopPriceX36)) throw new Error("swap calldata minHopPriceX36 is not an array");
+}
 
 const ERC20_ABI = parseAbi([
   "function balanceOf(address owner) external view returns (uint256)",
@@ -220,8 +272,22 @@ async function main(): Promise<void> {
     slippageTolerance: new Percent(SWAP_SLIPPAGE_BPS, 10_000),
     // This SDK version names the field deadlineOrPreviousBlockhash.
     deadlineOrPreviousBlockhash: deadline,
+    // REQUIRED: the SDK defaults urVersion to V2_0, which encodes the
+    // V3_SWAP_EXACT_IN input WITHOUT the 6th minHopPriceX36 field —
+    // but the deployed router is V2_1_2 and decodes six fields, so a
+    // default-version preview reverts on send with no reason data
+    // (Phase 2c, 3 Dec). Pass the deployed version explicitly.
+    urVersion: UniversalRouterVersion[ROUTER_VERSION as keyof typeof UniversalRouterVersion],
   });
   console.log(`Calldata built: ${calldata.length} chars, value ${value.toString()}`);
+  // Fail loudly on a wrong input layout instead of writing a preview
+  // that can never execute (see assertV3SwapCalldataShape above).
+  assertV3SwapCalldataShape(calldata, {
+    recipient: AGENT_WALLET,
+    amountInRaw: SWAP_AMOUNT_IN_RAW,
+    amountOutMinimumRaw,
+  });
+  console.log("Calldata shape OK: V3_SWAP_EXACT_IN, 6 fields (incl. minHopPriceX36), values match the trade");
 
   // 5. Gas estimate (simulation only — no transaction is sent).
   let gasEstimate: bigint | null = null;

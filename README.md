@@ -10,16 +10,15 @@
 > Original StockPilot entry (Base Stocks Maxxing — Agentic Stock Finance):
 > research notes in [RESEARCH.md](RESEARCH.md).
 >
-> **Status — Day 6 (3 Dec 2026):** agent tests **94/94 pass**;
+> **Status — Day 6 (3 Dec 2026):** agent tests **97/97 pass**;
 > the paper-trading loop runs end to end (`npm run cycle`, see below)
 > with a determinism self-check; the live demo dashboard is deployed at
 > **https://sadiomonro-boop.github.io/stockpilot-markets/**; the first
-> real testnet swap is **prepared, not executed** (unsigned preview +
-> step-by-step plan: [EXECUTION-PLAN.md](EXECUTION-PLAN.md)). The Hedera
-> HCS mirror is **code-complete, live run pending** the one faucet step
-> (see [HEDERA-MIRROR.md](HEDERA-MIRROR.md)); a Hedera testnet DeFi
-> action (1-HBAR → SAUCE on SaucerSwap V2) is assessed feasible and
-> cheap, not executed — see
+> real testnet swap is **executed and verified on-chain** (see below).
+> The Hedera HCS mirror is **code-complete, live run pending** the one
+> faucet step (see [HEDERA-MIRROR.md](HEDERA-MIRROR.md)); a Hedera
+> testnet DeFi action (1-HBAR → SAUCE on SaucerSwap V2) is assessed
+> feasible and cheap, not executed — see
 > [HEDERA-DEFI-ASSESSMENT.md](HEDERA-DEFI-ASSESSMENT.md). Strategy v2
 > (liquidity-aware sizing, ≤1% price-impact cap) backtested on the last
 > 2 weeks of live StockPilot data — see [BACKTEST.md](BACKTEST.md):
@@ -34,7 +33,27 @@
 > [FEASIBILITY.md](FEASIBILITY.md) · design: [ARCHITECTURE.md](ARCHITECTURE.md).
 > TradeJournal (Base Sepolia):
 > [`0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4`](https://sepolia.basescan.org/address/0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4).
-> No swap has been executed yet — none is claimed.
+>
+> **Executed testnet swap (3 Dec 2026, Base Sepolia): 0.002 WETH →
+> 8.423671 USDC** via Universal Router V2_1_2, pool
+> `0x46880b404CD35c165EDdefF7421019F8dD25F4Ad` (0.3% fee), tx
+> [`0x79f4686a78e7c269cab8e7e83ca4bf4ece164a72fa163e7f6b6591a8b662e699`](https://sepolia.basescan.org/tx/0x79f4686a78e7c269cab8e7e83ca4bf4ece164a72fa163e7f6b6591a8b662e699)
+> (block 66740128, status success; preview was 8.424406 USDC, minimum
+> 8.382283 at 0.5% slippage — full preview + executed record:
+> `agent/data/swap-preview.json` and `agent/data/executed-swap.json`).
+> Honest note on the sender: the swap was sent from a throwaway
+> testnet-only execution wallet
+> (`0x263f5AeFFd47081C84337761a63F22Eeb3C9acaB`), funded with 0.01
+> testnet ETH by the user from his main wallet — because the agent
+> wallet (Binance Agentic Wallet) has no testnet support, so it cannot
+> operate on Base Sepolia. The USDC output went to the agent wallet
+> (`0xF34c2A37e64F4F7B7e0920E008EB121599441F4c`). No mainnet, no real
+> money. The first send attempt reverted on a calldata-shape defect
+> (the SDK's default router version encodes the V3 input without the
+> `minHopPriceX36` field the deployed V2_1_2 router decodes); the fix
+> and the guard that now catches it are in `agent/src/swap-prep.ts`
+> (`assertV3SwapCalldataShape`) with a regression test in
+> `agent/test/swap-calldata.test.ts` — see [EXECUTION-PLAN.md](EXECUTION-PLAN.md).
 
 ## What is new in this event (vs StockPilot)
 
@@ -139,6 +158,37 @@ Everything below was built **during ETHGlobal Agentic Markets (3–10 Dec
   of the full pipeline (snapshot → cycle → dashboard → mirror
   message) with live-pool and null-pool paths. Tests grew 83 →
   **94/94 pass**.
+- **Execution — 3 Dec 2026 (after Day 6):** the first real testnet swap
+  is **executed and verified**: 0.002 WETH → **8.423671 USDC** on Base
+  Sepolia via Universal Router V2_1_2, pool
+  `0x46880b404CD35c165EDdefF7421019F8dD25F4Ad` (0.3% fee), tx
+  [`0x79f4686a78e7c269cab8e7e83ca4bf4ece164a72fa163e7f6b6591a8b662e699`](https://sepolia.basescan.org/tx/0x79f4686a78e7c269cab8e7e83ca4bf4ece164a72fa163e7f6b6591a8b662e699)
+  (block 66740128, status success, gas used 139,908; preview 8.424406
+  USDC, minimum 8.382283 at 0.5% slippage). Steps, all on Base Sepolia:
+  throwaway execution wallet `0x263f…c9acaB` funded with 0.01 testnet
+  ETH by the user from his main wallet (the agent wallet has no
+  testnet support); wrap 0.002 ETH → WETH
+  ([tx](https://sepolia.basescan.org/tx/0xd745ce3ebf84fab8c5ad63f7c75db84cfe10b1dddf51a685361800f211d8e889),
+  block 66737623); approve WETH → Permit2
+  ([tx](https://sepolia.basescan.org/tx/0xe8f296e6497955ed89e708ac52b66df71fd0a7765b8208ea54862833a47f204a),
+  block 66737694); Permit2 allowance for the router (no EIP-712 permit
+  signature — the calldata carries no `PERMIT2_PERMIT` command, so the
+  documented fallback allowance is used;
+  [tx](https://sepolia.basescan.org/tx/0xa728adb77d6abd20125de7d0a4d630996c2023dde0c2801e49d26077360c29e5),
+  block 66737761); fresh preview re-run (same pool, same router, same
+  0.002 WETH, expected out within 0.07% of the plan); send; verify
+  (Transfer logs: WETH spent exactly 0.002, USDC received 8.423671 by
+  the agent wallet). **First send attempt reverted — fixed in the open:**
+  the SDK defaults `urVersion` to V2_0 and encodes the V3 input without
+  the 6th `minHopPriceX36` field, while the deployed V2_1_2 router
+  decodes six fields; the pool swap, callback, and Permit2 pull all
+  simulate fine in isolation (direct `pool.swap` returns 8.423671
+  USDC). The fix passes `urVersion: V2_1_2` explicitly in
+  `agent/src/swap-prep.ts`, and `assertV3SwapCalldataShape` now guards
+  the calldata at build time and at send time, with a regression test
+  (`agent/test/swap-calldata.test.ts`). Records:
+  `agent/data/swap-preview.json` + `agent/data/executed-swap.json`.
+  Tests grew 94 → **97/97 pass**.
 
 # StockPilot — research-to-portfolio agent for tokenized stocks
 

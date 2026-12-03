@@ -50,6 +50,7 @@ import { AGENT_WALLET } from "./identity.js";
 import {
   PERMIT2_ADDRESS,
   SWAP_AMOUNT_IN_RAW,
+  assertV3SwapCalldataShape,
 } from "./swap-prep.js";
 
 const ROUTER_ADDRESS =
@@ -334,6 +335,16 @@ async function stepSend(): Promise<void> {
       `0.002 WETH -> ${preview.quote.expectedOutUsdc} USDC (min ${preview.quote.amountOutMinimumUsdc}); ` +
       `deadline ${preview.unsignedTx.deadline}`,
   );
+  // Never send a calldata whose V3 input does not decode as the
+  // deployed V2_1_2 router's 6-field shape — a 5-field encoding
+  // (SDK default urVersion V2_0) reverts on-chain with no reason
+  // data (Phase 2c, 3 Dec). Throws before any gas is spent.
+  assertV3SwapCalldataShape(preview.unsignedTx.data, {
+    recipient: AGENT_WALLET,
+    amountInRaw: SWAP_AMOUNT_IN_RAW,
+    amountOutMinimumRaw: BigInt(preview.quote.amountOutMinimumRaw),
+  });
+  console.log("Calldata shape OK: V3_SWAP_EXACT_IN, 6 fields (incl. minHopPriceX36), values match the preview");
   const { account, client } = walletFor(loadPrivateKey(THROWAWAY_KEY_PATH, "throwaway"));
   const calldata = preview.unsignedTx.data as `0x${string}`;
   const gas = await publicClient.estimateGas({

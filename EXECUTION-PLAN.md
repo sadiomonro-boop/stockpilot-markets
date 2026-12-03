@@ -95,6 +95,22 @@ data:     0x3593564c000000000000000000000000000000000000000000000000000000000000
 > re-run `npm run swap:prep` at execution time for a fresh quote,
 > deadline, and gas estimate, and verify the new preview matches this
 > plan (same pool, same 0.002 WETH, same router) before sending.
+>
+> **Correction (3 Dec, Execution Phase 2c): the calldata above is
+> 5-field and can never execute.** `swap-prep` called
+> `SwapRouter.swapCallParameters` without `urVersion`, so the SDK
+> defaulted to V2_0 and encoded the V3 input WITHOUT the 6th
+> `minHopPriceX36` field, while the deployed V2_1_2 router decodes six
+> fields — the first send attempt reverted with no reason data for
+> exactly this reason (the pool swap, callback, and Permit2 pull all
+> simulate fine in isolation). `swap-prep` now passes
+> `urVersion: V2_1_2` explicitly and asserts the 6-field shape
+> (`assertV3SwapCalldataShape`, also enforced by `exec:send` before
+> sending), with a regression test in
+> `agent/test/swap-calldata.test.ts`. The executed swap used the
+> corrected 1,162-char calldata: tx
+> `0x79f4686a78e7c269cab8e7e83ca4bf4ece164a72fa163e7f6b6591a8b662e699`
+> (0.002 WETH → 8.423671 USDC, block 66740128).
 
 ## Step-by-step execution plan
 
