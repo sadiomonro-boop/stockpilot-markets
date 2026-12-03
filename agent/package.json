@@ -28,7 +28,14 @@
     "ens:check": "npm run build && node dist/src/ens-check-day4.js",
     "hedera:keygen": "npm run build && node dist/src/hedera-keygen.js",
     "mirror": "npm run build && node dist/src/mirror.js",
-    "exec:keygen": "npm run build && node dist/src/exec-keygen.js"
+    "exec:keygen": "npm run build && node dist/src/exec-keygen.js",
+    "exec:check": "npm run build && node dist/src/exec-swap.js check",
+    "exec:fund": "npm run build && node dist/src/exec-swap.js fund",
+    "exec:wrap": "npm run build && node dist/src/exec-swap.js wrap",
+    "exec:approve": "npm run build && node dist/src/exec-swap.js approve",
+    "exec:permit": "npm run build && node dist/src/exec-swap.js permit",
+    "exec:send": "npm run build && node dist/src/exec-swap.js send",
+    "exec:verify": "npm run build && node dist/src/exec-swap.js verify"
   },
   "type": "module",
   "version": "1.0.0"

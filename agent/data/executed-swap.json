@@ -1,0 +1,11 @@
+{
+  "chainId": 84532,
+  "chain": "Base Sepolia",
+  "deployerAddress": "0x91A0FdE7899BD2639Cb1aec04BF5601C4704c1a6",
+  "throwawayAddress": "0x263f5AeFFd47081C84337761a63F22Eeb3C9acaB",
+  "deployerEthBeforeWei": "4457763084061793",
+  "throwawayEthBeforeWei": "0",
+  "fundingGatePass": false,
+  "rpcUsed": "https://sepolia.base.org",
+  "updatedAt": "2026-12-03T03:30:02.807Z"
+}
