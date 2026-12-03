@@ -1,0 +1,46 @@
+{
+  "amountInTinybars": "100000000",
+  "association": {
+    "feeTinybars": 122866380,
+    "mirrorNodeUrl": "https://testnet.mirrornode.hedera.com/api/v1/transactions/0.0.7314364-1796274372-896786325",
+    "transactionId": "0.0.7314364@1796274372.896786325"
+  },
+  "feeTier": 3000,
+  "network": "hedera-testnet",
+  "operatorAccountId": "0.0.11708454",
+  "operatorEvmAddress": "0xa9d58949fec8bf411307fddd665108ef69433f3e",
+  "pathTokenIn": "0.0.15058",
+  "pathTokenOut": "0.0.1183558",
+  "poolId": "0.0.2661057",
+  "quote": {
+    "amountOutRaw": "53936414",
+    "amountOutHuman": "53.936414",
+    "amountOutMinimumRaw": "53397049",
+    "quotedAt": "2026-12-03T05:09:11.322Z"
+  },
+  "quoterId": "0.0.1390002",
+  "routerId": "0.0.1414040",
+  "swap": {
+    "transactionId": "0.0.7314364@1796274546.327970840",
+    "transactionHash": "0x4d4f6d9b76ccee177bc6141e60528fcc309e0bbd09f1a459345b8e6302bf0314",
+    "feeTinybars": 33157969,
+    "gasEstimate": "193946",
+    "simulatedAmountOutRaw": "53936414",
+    "amountOutRaw": "53936414",
+    "amountOutHuman": "53.936414",
+    "mirrorNodeUrl": "https://testnet.mirrornode.hedera.com/api/v1/transactions/0.0.7314364-1796274546-327970840",
+    "hashscanAccountUrl": "https://hashscan.io/testnet/account/0.0.11708454",
+    "swappedAt": "2026-12-03T05:09:18.753Z",
+    "transport": "relay"
+  },
+  "verified": {
+    "sauceBalanceRaw": "53936414",
+    "sauceBalanceHuman": "53.936414",
+    "hbarBalanceTinybars": "9743975651",
+    "hbarBalanceHuman": "97.43975651",
+    "totalSpentTinybars": "156024349",
+    "totalSpentHbar": "1.56024349",
+    "verifiedAt": "2026-12-03T05:09:18.753Z"
+  },
+  "version": 1
+}

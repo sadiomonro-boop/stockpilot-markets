@@ -10,7 +10,7 @@
 > Original StockPilot entry (Base Stocks Maxxing — Agentic Stock Finance):
 > research notes in [RESEARCH.md](RESEARCH.md).
 >
-> **Status — Day 7 (3 Dec 2026):** agent tests **97/97 pass**;
+> **Status — Day 7 (3 Dec 2026):** agent tests **114/114 pass**;
 > the paper-trading loop runs end to end (`npm run cycle`, see below)
 > with a determinism self-check; the live demo dashboard is deployed at
 > **https://sadiomonro-boop.github.io/stockpilot-markets/**; the first
@@ -20,9 +20,10 @@
 > The Hedera HCS mirror is **code-complete, live run pending** — the
 > testnet account (`0.0.11708454`) is funded with 100 testnet HBAR and
 > a retry is in progress (see [HEDERA-MIRROR.md](HEDERA-MIRROR.md)); a Hedera
-> testnet DeFi action (1-HBAR → SAUCE on SaucerSwap V2) is assessed
-> feasible and cheap, not executed — see
-> [HEDERA-DEFI-ASSESSMENT.md](HEDERA-DEFI-ASSESSMENT.md). Strategy v2
+> testnet DeFi action (1-HBAR → SAUCE on SaucerSwap V2) is **executed
+> and verified on-chain** — see [HEDERA-DEFI-SWAP.md](HEDERA-DEFI-SWAP.md)
+> (assessed first in [HEDERA-DEFI-ASSESSMENT.md](HEDERA-DEFI-ASSESSMENT.md)).
+> Strategy v2
 > (liquidity-aware sizing, ≤1% price-impact cap) backtested on the last
 > 2 weeks of live StockPilot data — see [BACKTEST.md](BACKTEST.md):
 > window PnL −$141.05 (−1.45%), win rate 9.09% (1W/10L), max drawdown
@@ -57,6 +58,22 @@
 > and the guard that now catches it are in `agent/src/swap-prep.ts`
 > (`assertV3SwapCalldataShape`) with a regression test in
 > `agent/test/swap-calldata.test.ts` — see [EXECUTION-PLAN.md](EXECUTION-PLAN.md).
+>
+> **Executed Hedera DeFi swap (3 Dec 2026, testnet): 1 HBAR →
+> 53.936414 SAUCE** on SaucerSwap V2, pool `0.0.2661057` (0.3% fee), tx
+> [`0.0.7314364@1796274546.327970840`](https://testnet.mirrornode.hedera.com/api/v1/transactions/0.0.7314364-1796274546-327970840)
+> (hash `0x4d4f6d9b76ccee177bc6141e60528fcc309e0bbd09f1a459345b8e6302bf0314`,
+> status success; quote was 53.936414 SAUCE, minimum 53.397049 at 1%
+> slippage — received exactly the quote). Total fees 1.56024349 testnet
+> HBAR (SAUCE association 1.2286638 + swap 0.33157969), budget was < 5.
+> Honest note: this is an execution proof, NOT a portfolio trade and NOT
+> revenue — Hedera testnet has no B20 tokenized stocks. It was sent as a
+> raw EVM transaction via the testnet JSON-RPC relay because the Hedera
+> gRPC nodes are unreachable from this VM (TCP connects, every query
+> times out / the egress path resets the HTTP/2 stream); same router,
+> same calldata, same account — only the transport differs. Full proof:
+> [HEDERA-DEFI-SWAP.md](HEDERA-DEFI-SWAP.md) (record:
+> `agent/data/hedera-defi-swap.json`).
 
 ## What is new in this event (vs StockPilot)
 
@@ -153,10 +170,11 @@ Everything below was built **during ETHGlobal Agentic Markets (3–10 Dec
   403) and needs a browser session to paste the EVM address; the
   runner fails cleanly with the exact network error
   (`INVALID_ACCOUNT_ID`) and records nothing fake. One browser step
-  unblocks it. Also assessed (not executed): a real Hedera DeFi
+  unblocks it. Also assessed that day — and **executed after Day 6** (see
+  the executed-swap paragraph above): a real Hedera DeFi
   action for "Smartest DeFi Agent" — a 1-HBAR → SAUCE swap on
-  SaucerSwap V2 testnet is **feasible and cheap** (< 5 testnet HBAR
-  total; live HBAR/SAUCE pool `0.0.2661057` verified via the testnet
+  SaucerSwap V2 testnet, **1.56024349 testnet HBAR total fees** (< 5;
+  live HBAR/SAUCE pool `0.0.2661057` verified via the testnet
   API; HeliSwap is sunset since Oct 2025 and is not an option) —
   [HEDERA-DEFI-ASSESSMENT.md](HEDERA-DEFI-ASSESSMENT.md). E2E test
   of the full pipeline (snapshot → cycle → dashboard → mirror
@@ -260,6 +278,9 @@ npm run cycle       # Day-5 loop: snapshot -> decide -> paper-trade -> journal e
 npm run swap:prep   # Day-5 execution prep: unsigned Universal Router swap preview (NOT signed, NOT sent)
 npm run hedera:keygen # Day-6: generate the throwaway Hedera TESTNET keypair (mode 600, outside the repo)
 npm run mirror      # Day-6: mirror journal entries to Hedera HCS testnet (needs the funded testnet account — see HEDERA-MIRROR.md)
+npm run hedera:defi-quote # Hedera DeFi: dry-run quote, 1 HBAR -> SAUCE on SaucerSwap V2 testnet (no tx)
+npm run hedera:swap-relay # Hedera DeFi: the executed swap — associate SAUCE + swap via the testnet JSON-RPC relay (see HEDERA-DEFI-SWAP.md)
+npm run hedera:defi-status # Hedera DeFi: read-only HBAR + SAUCE balances
 npm run agent:once  # one full cycle: fetch -> decide -> trade -> journal
 npm run agent:report
 ```
