@@ -28,6 +28,52 @@ async function main() {
 
   el("updated").textContent = "Last updated: " + state.updatedAt + " (UTC)";
 
+  // Agent identity (Day 4: planned ENS name — never claimed as registered).
+  if (state.agentIdentity) {
+    const id = state.agentIdentity;
+    el("ens-name").textContent = id.ensName;
+    el("ens-status").textContent = "Status: " + id.ensStatus + " (not registered yet — see ENS-IDENTITY.md)";
+    el("wallet").textContent = id.wallet;
+    el("agent-id").textContent = "Agent ID: " + id.agentId + " · Journal: " + id.journalContract;
+    el("strategy-hash").textContent = id.strategyHash.slice(0, 18) + "…" + id.strategyHash.slice(-6);
+  }
+  el("liq-cap").textContent = state.liquidityCapUsd != null ? usd(state.liquidityCapUsd) : "n/a (pool unavailable)";
+
+  // Latest market snapshot (Day 2/5): pool, price impact, NAV quotes.
+  const snapEl = el("snapshot");
+  const ms = state.marketSnapshot;
+  const impactBody = document.querySelector("#impact tbody");
+  const navBody = document.querySelector("#navs tbody");
+  if (!ms) {
+    snapEl.innerHTML = '<p class="muted">No market snapshot yet — run `npm run cycle` in agent/ first.</p>';
+    impactBody.innerHTML = '<tr><td colspan="5">No snapshot yet.</td></tr>';
+    navBody.innerHTML = '<tr><td colspan="4">No snapshot yet.</td></tr>';
+  } else {
+    if (ms.pool) {
+      const p = ms.pool;
+      snapEl.innerHTML =
+        "<p><strong>Uniswap v3 WETH/USDC pool</strong> " +
+        '<a href="' + EXPLORER + "/address/" + p.address + '" target="_blank" rel="noopener">' + esc(p.address) + "</a>" +
+        " · fee " + (p.fee / 10000).toFixed(2) + "% · tick " + p.tick +
+        " · <strong>" + usd(p.priceUsdcPerWeth) + " USDC/WETH</strong>" +
+        " · block " + esc(p.blockNumber) + " · via " + esc(p.rpcUsed) +
+        (p.fallbackUsed ? " · fallback address used" : "") +
+        "<br><span class=\"muted\">Snapshot: " + esc(ms.generatedAt) + " · Base block: " + esc(ms.baseBlockNumber || "n/a") + "</span></p>" +
+        (ms.warnings.length ? "<ul>" + ms.warnings.map((w) => "<li>" + esc(w) + "</li>").join("") + "</ul>" : "");
+    } else {
+      snapEl.innerHTML = '<p><strong>Pool unavailable</strong> — every Base Sepolia RPC failed; the cycle used the v1 fixed-size rule with a warning.</p>' +
+        (ms.warnings.length ? "<ul>" + ms.warnings.map((w) => "<li>" + esc(w) + "</li>").join("") + "</ul>" : "");
+    }
+    impactBody.innerHTML = ms.priceImpact.length === 0
+      ? '<tr><td colspan="5">No impact estimates (pool unavailable).</td></tr>'
+      : ms.priceImpact.map((e) =>
+          "<tr><td>" + usd(e.notionalUsd) + "</td><td>" + usd(e.spotPriceUsdcPerWeth) + "</td><td>" + usd(e.executionPriceUsdcPerWeth) + "</td><td>" + e.amountOutWeth.toFixed(6) + "</td><td>" + e.impactPct.toFixed(3) + "%</td></tr>",
+        ).join("");
+    navBody.innerHTML = ms.stocks.map((s) =>
+      "<tr><td><strong>" + esc(s.symbol) + "</strong></td><td>" + (s.priceUsd === null ? "n/a" : usd(s.priceUsd)) + "</td><td>" + esc(s.source) + "</td><td>" + esc(s.updatedAt || "n/a") + "</td></tr>",
+    ).join("");
+  }
+
   // Portfolio value + PnL from the latest decision (or start capital).
   const last = state.lastDecision;
   const value = last ? last.portfolioValueUsd : state.startCapitalUsd;

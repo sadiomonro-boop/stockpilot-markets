@@ -15,5 +15,6 @@ h2 { margin-top: 32px; font-size: 20px; border-bottom: 2px solid #e5e7eb; paddin
 table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; }
 th { background: #f3f4f6; font-weight: 600; }
-a { color: #1d4ed8; }
+.mono { font-size: 15px; word-break: break-all; }
+h3 { margin-top: 20px; font-size: 16px; }
 ol li { margin-bottom: 6px; line-height: 1.5; }

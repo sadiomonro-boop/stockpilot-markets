@@ -10,17 +10,22 @@
 > Original StockPilot entry (Base Stocks Maxxing — Agentic Stock Finance):
 > research notes in [RESEARCH.md](RESEARCH.md).
 >
-> **Status — Day 4 verified (3 Dec 2026):** agent tests **73/73 pass**;
-> strategy v2 (liquidity-aware sizing, ≤1% price-impact cap) backtested
-> on the last 2 weeks of live StockPilot data — see [BACKTEST.md](BACKTEST.md):
+> **Status — Day 5 verified (3 Dec 2026):** agent tests **83/83 pass**;
+> the paper-trading loop runs end to end (`npm run cycle`, see below)
+> with a determinism self-check; the live demo dashboard is deployed at
+> **https://sadiomonro-boop.github.io/stockpilot-markets/**; the first
+> real testnet swap is **prepared, not executed** (unsigned preview +
+> step-by-step plan: [EXECUTION-PLAN.md](EXECUTION-PLAN.md)). Strategy v2
+> (liquidity-aware sizing, ≤1% price-impact cap) backtested on the last
+> 2 weeks of live StockPilot data — see [BACKTEST.md](BACKTEST.md):
 > window PnL −$141.05 (−1.45%), win rate 9.09% (1W/10L), max drawdown
 > 8.92%; the cap never bound a window trade (0/20, largest trade $237.82
 > vs the $347.53 cap). ENS identity prepared (not registered):
 > `stockpilotmarkets.eth` verified available, ~$8 USDC/year — see
 > [ENS-IDENTITY.md](ENS-IDENTITY.md). Live market snapshot runs
 > (`npm run snapshot`):
-> Uniswap v3 WETH/USDC 0.3% pool on Base Sepolia (4,125.07 USDC/WETH at
-> block 66706904) + 10/10 Chainlink NAV stock quotes. Full evidence:
+> Uniswap v3 WETH/USDC 0.3% pool on Base Sepolia (4,228.46 USDC/WETH at
+> block 66714684) + 10/10 Chainlink NAV stock quotes. Full evidence:
 > [FEASIBILITY.md](FEASIBILITY.md) · design: [ARCHITECTURE.md](ARCHITECTURE.md).
 > TradeJournal (Base Sepolia):
 > [`0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4`](https://sepolia.basescan.org/address/0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4).
@@ -84,6 +89,29 @@ Everything below was built **during ETHGlobal Agentic Markets (3–10 Dec
   on-chain as `reasonHash`) works with the deployed v1 contract, so
   the 30 live entries stand and no contract was written or deployed.
   Tests grew 58 → **73/73 pass**.
+- **Day 5 — 3 Dec 2026:** paper-trading loop end to end
+  (`agent/src/cycle.ts`, `npm run cycle`): snapshot → strategy v2
+  decision → paper fills → v2 journal entries (built locally, **not
+  sent**) → state update, with a determinism self-check (pure core run
+  twice, byte-identical) on every run. Two live cycles run: cycle 1 —
+  10 buys, each capped at **$351.86** by the ≤1% impact cap on the live
+  pool (4,228.46 USDC/WETH, block 66713677); cycle 2 — 10 top-up buys of
+  $250.00 each, paced by the 25% turnover cap; portfolio $10,000.00,
+  cash $3,981.36 after cycle 2; 20 journal entries built, 0 sent.
+  Live demo dashboard deployed on GitHub Pages:
+  **https://sadiomonro-boop.github.io/stockpilot-markets/** — portfolio,
+  latest market snapshot (pool price, price impact, 10 NAV quotes),
+  trade history with TradeJournal links, and the agent identity
+  (planned ENS name `stockpilotmarkets.eth`). Execution-proof prep
+  only: the first real testnet swap (WETH → USDC, 0.002 WETH →
+  8.430304 USDC via Universal Router V2_1_2) is prepared as an unsigned
+  preview + step-by-step plan in [EXECUTION-PLAN.md](EXECUTION-PLAN.md)
+  — **not signed, not sent**; the wallet step (re-sign-in via QR +
+  testnet-ETH check) needs the user's approval first. The swap gas
+  estimate honestly reverts pre-funding (wallet holds 0 WETH, 0
+  allowance); the WETH→Permit2 approve is estimated at 46,341 gas.
+  Tests grew 73 → **83/83 pass** (new: cycle determinism / null-pool
+  fallback / journal-entry shape, dashboard data builder).
 
 # StockPilot — research-to-portfolio agent for tokenized stocks
 
@@ -123,7 +151,9 @@ trail.
    on Base Sepolia, emitting an event per trade.
 5. **Dashboard** — static page (`dashboard/`) rendering portfolio
    value, positions, PnL, trade history with Sepolia explorer links,
-   and the agent's latest reasoning.
+   the agent's latest reasoning, the live market snapshot (Uniswap pool
+   price, price impact, NAV quotes), and the agent identity. Live:
+   https://sadiomonro-boop.github.io/stockpilot-markets/
 
 ## Run it
 
@@ -132,6 +162,8 @@ cd agent
 npm install
 npm test            # strategy + portfolio unit tests, API parsing (live)
 npm run backtest    # v1 vs v2 replay on the last 2 weeks of live data
+npm run cycle       # Day-5 loop: snapshot -> decide -> paper-trade -> journal entries (built, not sent) -> state + dashboard data
+npm run swap:prep   # Day-5 execution prep: unsigned Universal Router swap preview (NOT signed, NOT sent)
 npm run agent:once  # one full cycle: fetch -> decide -> trade -> journal
 npm run agent:report
 ```

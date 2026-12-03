@@ -23,6 +23,8 @@
     "snapshot": "npm run build && node dist/src/snapshot.js",
     "test": "npm run build && node --test \"dist/test/*.test.js\"",
     "backtest": "npm run build && node dist/src/backtest.js",
+    "cycle": "npm run build && node dist/src/cycle.js",
+    "swap:prep": "npm run build && node dist/src/swap-prep.js",
     "ens:check": "npm run build && node dist/src/ens-check-day4.js"
   },
   "type": "module",

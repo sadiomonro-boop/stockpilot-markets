@@ -1,0 +1,661 @@
+{
+  "cycle": 2,
+  "at": "2026-12-03T02:23:45.791Z",
+  "deterministic": true,
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-12-03T02:23:45.791Z",
+    "agentIdentity": {
+      "ensName": "stockpilotmarkets.eth",
+      "ensStatus": "planned",
+      "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+      "agentId": "yanzpw17.ai",
+      "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+    },
+    "chainIds": {
+      "base": 8453,
+      "baseSepolia": 84532
+    },
+    "pool": {
+      "address": "0x46880b404CD35c165EDdefF7421019F8dD25F4Ad",
+      "fee": 3000,
+      "tick": 192823,
+      "sqrtPriceX96": "1218396273279396604660976957100246",
+      "liquidity": "541083441415564",
+      "priceUsdcPerWeth": 4228.458217,
+      "blockNumber": "66713758",
+      "rpcUsed": "https://sepolia.base.org",
+      "fallbackUsed": false
+    },
+    "priceImpact": [
+      {
+        "notionalUsd": 100,
+        "spotPriceUsdcPerWeth": 4228.849150829357,
+        "executionPriceUsdcPerWeth": 4240.867556334755,
+        "amountOutWeth": 0.023580080884776977,
+        "impactPct": 0.2842003835261134
+      },
+      {
+        "notionalUsd": 1000,
+        "spotPriceUsdcPerWeth": 4228.849150829357,
+        "executionPriceUsdcPerWeth": 4349.033205883327,
+        "amountOutWeth": 0.2299361611328261,
+        "impactPct": 2.84200383526094
+      }
+    ],
+    "stocks": [
+      {
+        "symbol": "AAPLc",
+        "priceUsd": 352.2630555,
+        "source": "chainlink",
+        "updatedAt": "2026-12-02T19:09:05.000Z",
+        "feed": "0x787f13dEa48Db0897CbCDD985de77809D837F988"
+      },
+      {
+        "symbol": "AMZNc",
+        "priceUsd": 262.40080981,
+        "source": "chainlink",
+        "updatedAt": "2026-12-03T01:47:09.000Z",
+        "feed": "0x06A8E4b3aBB3B7543d8396FB2B763d22820cB295"
+      },
+      {
+        "symbol": "GOOGLc",
+        "priceUsd": 291.60509352,
+        "source": "chainlink",
+        "updatedAt": "2026-12-03T01:35:44.000Z",
+        "feed": "0x5bF49E0ffA937CE2FfF033c739aD7C634c4D34F2"
+      },
+      {
+        "symbol": "METAc",
+        "priceUsd": 647.5543855,
+        "source": "chainlink",
+        "updatedAt": "2026-12-03T02:04:28.000Z",
+        "feed": "0x6526aE6797A76123638b863AeE4dD27Ba4E4b27D"
+      },
+      {
+        "symbol": "MSFTc",
+        "priceUsd": 472.901,
+        "source": "chainlink",
+        "updatedAt": "2026-12-02T23:28:24.000Z",
+        "feed": "0xeB10A6c9aa7E537aEd766C08c35Dae35B321b18c"
+      },
+      {
+        "symbol": "MSTRc",
+        "priceUsd": 84.13920979,
+        "source": "chainlink",
+        "updatedAt": "2026-12-03T01:56:53.000Z",
+        "feed": "0xB3cE282CD188b35DA0E38D8Bc7d58e33173D202a"
+      },
+      {
+        "symbol": "NVDAc",
+        "priceUsd": 152.24596535,
+        "source": "chainlink",
+        "updatedAt": "2026-12-03T02:07:18.000Z",
+        "feed": "0x04689a41629776563E6822F76f2e57D148d28513"
+      },
+      {
+        "symbol": "SNDKc",
+        "priceUsd": 725.83232512,
+        "source": "chainlink",
+        "updatedAt": "2026-12-03T02:20:01.000Z",
+        "feed": "0x388b0dC46C0Fb05A74BeE0994fa5b02c6Fcca2eA"
+      },
+      {
+        "symbol": "SPCXc",
+        "priceUsd": 140.35281859,
+        "source": "chainlink",
+        "updatedAt": "2026-12-03T01:42:54.000Z",
+        "feed": "0x6A634B235903C4ad6376892180d6fF8612e3Fa68"
+      },
+      {
+        "symbol": "TSLAc",
+        "priceUsd": 424.40835732,
+        "source": "chainlink",
+        "updatedAt": "2026-12-03T01:35:16.000Z",
+        "feed": "0xFaf869185383a24F8cb00e27BdA6b63B9905DCb4"
+      }
+    ],
+    "baseBlockNumber": "65371240",
+    "warnings": []
+  },
+  "decision": {
+    "cycle": 2,
+    "at": "2026-12-03T02:23:45.791Z",
+    "portfolioValueUsd": 10000.000000000004,
+    "cashUsd": 3981.3559095419623,
+    "signals": [
+      {
+        "symbol": "AAPLc",
+        "price": 352.2630555,
+        "source": "chainlink",
+        "momentum": 0,
+        "sma": 352.2630555,
+        "trendUp": true,
+        "score": 0,
+        "reason": "momentum 0.00% over 3 cycles; at or above trend (SMA); score 0.0000; price from chainlink"
+      },
+      {
+        "symbol": "AMZNc",
+        "price": 262.40080981,
+        "source": "chainlink",
+        "momentum": 0,
+        "sma": 262.40080981,
+        "trendUp": true,
+        "score": 0,
+        "reason": "momentum 0.00% over 3 cycles; at or above trend (SMA); score 0.0000; price from chainlink"
+      },
+      {
+        "symbol": "GOOGLc",
+        "price": 291.60509352,
+        "source": "chainlink",
+        "momentum": 0,
+        "sma": 291.60509352,
+        "trendUp": true,
+        "score": 0,
+        "reason": "momentum 0.00% over 3 cycles; at or above trend (SMA); score 0.0000; price from chainlink"
+      },
+      {
+        "symbol": "METAc",
+        "price": 647.5543855,
+        "source": "chainlink",
+        "momentum": 0,
+        "sma": 647.5543855,
+        "trendUp": true,
+        "score": 0,
+        "reason": "momentum 0.00% over 3 cycles; at or above trend (SMA); score 0.0000; price from chainlink"
+      },
+      {
+        "symbol": "MSFTc",
+        "price": 472.901,
+        "source": "chainlink",
+        "momentum": 0,
+        "sma": 472.901,
+        "trendUp": true,
+        "score": 0,
+        "reason": "momentum 0.00% over 3 cycles; at or above trend (SMA); score 0.0000; price from chainlink"
+      },
+      {
+        "symbol": "MSTRc",
+        "price": 84.13920979,
+        "source": "chainlink",
+        "momentum": 0,
+        "sma": 84.13920979,
+        "trendUp": true,
+        "score": 0,
+        "reason": "momentum 0.00% over 3 cycles; at or above trend (SMA); score 0.0000; price from chainlink"
+      },
+      {
+        "symbol": "NVDAc",
+        "price": 152.24596535,
+        "source": "chainlink",
+        "momentum": 0,
+        "sma": 152.24596535,
+        "trendUp": true,
+        "score": 0,
+        "reason": "momentum 0.00% over 3 cycles; at or above trend (SMA); score 0.0000; price from chainlink"
+      },
+      {
+        "symbol": "SNDKc",
+        "price": 725.83232512,
+        "source": "chainlink",
+        "momentum": 0,
+        "sma": 725.83232512,
+        "trendUp": true,
+        "score": 0,
+        "reason": "momentum 0.00% over 3 cycles; at or above trend (SMA); score 0.0000; price from chainlink"
+      },
+      {
+        "symbol": "SPCXc",
+        "price": 140.35281859,
+        "source": "chainlink",
+        "momentum": 0,
+        "sma": 140.35281859,
+        "trendUp": true,
+        "score": 0,
+        "reason": "momentum 0.00% over 3 cycles; at or above trend (SMA); score 0.0000; price from chainlink"
+      },
+      {
+        "symbol": "TSLAc",
+        "price": 424.40835732,
+        "source": "chainlink",
+        "momentum": 0,
+        "sma": 424.40835732,
+        "trendUp": true,
+        "score": 0,
+        "reason": "momentum 0.00% over 3 cycles; at or above trend (SMA); score 0.0000; price from chainlink"
+      }
+    ],
+    "targets": [
+      {
+        "symbol": "AAPLc",
+        "targetWeight": 0.09500000000000001,
+        "currentWeight": 0.03518644090458039,
+        "targetValueUsd": 950.0000000000005,
+        "currentValueUsd": 351.86440904580405
+      },
+      {
+        "symbol": "AMZNc",
+        "targetWeight": 0.09500000000000001,
+        "currentWeight": 0.03518644090458039,
+        "targetValueUsd": 950.0000000000005,
+        "currentValueUsd": 351.86440904580405
+      },
+      {
+        "symbol": "GOOGLc",
+        "targetWeight": 0.09500000000000001,
+        "currentWeight": 0.03518644090458039,
+        "targetValueUsd": 950.0000000000005,
+        "currentValueUsd": 351.864409045804
+      },
+      {
+        "symbol": "METAc",
+        "targetWeight": 0.09500000000000001,
+        "currentWeight": 0.03518644090458039,
+        "targetValueUsd": 950.0000000000005,
+        "currentValueUsd": 351.86440904580405
+      },
+      {
+        "symbol": "MSFTc",
+        "targetWeight": 0.09500000000000001,
+        "currentWeight": 0.03518644090458039,
+        "targetValueUsd": 950.0000000000005,
+        "currentValueUsd": 351.86440904580405
+      },
+      {
+        "symbol": "MSTRc",
+        "targetWeight": 0.09500000000000001,
+        "currentWeight": 0.035186440904580396,
+        "targetValueUsd": 950.0000000000005,
+        "currentValueUsd": 351.8644090458041
+      },
+      {
+        "symbol": "NVDAc",
+        "targetWeight": 0.09500000000000001,
+        "currentWeight": 0.03518644090458039,
+        "targetValueUsd": 950.0000000000005,
+        "currentValueUsd": 351.86440904580405
+      },
+      {
+        "symbol": "SNDKc",
+        "targetWeight": 0.09500000000000001,
+        "currentWeight": 0.03518644090458039,
+        "targetValueUsd": 950.0000000000005,
+        "currentValueUsd": 351.86440904580405
+      },
+      {
+        "symbol": "SPCXc",
+        "targetWeight": 0.09500000000000001,
+        "currentWeight": 0.03518644090458039,
+        "targetValueUsd": 950.0000000000005,
+        "currentValueUsd": 351.86440904580405
+      },
+      {
+        "symbol": "TSLAc",
+        "targetWeight": 0.09500000000000001,
+        "currentWeight": 0.03518644090458039,
+        "targetValueUsd": 950.0000000000005,
+        "currentValueUsd": 351.86440904580405
+      }
+    ],
+    "trades": [
+      {
+        "symbol": "AAPLc",
+        "side": "BUY",
+        "tokens": 0.7096969043351756,
+        "price": 352.2630555,
+        "valueUsd": 250.00000000000017,
+        "reason": "BUY AAPLc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+        "liquidityCapped": false,
+        "at": "2026-12-03T02:23:45.791Z",
+        "cycle": 2,
+        "journalTx": null,
+        "journalStatus": "skipped",
+        "agentIdentity": {
+          "ensName": "stockpilotmarkets.eth",
+          "ensStatus": "planned",
+          "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+          "agentId": "yanzpw17.ai",
+          "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+        }
+      },
+      {
+        "symbol": "AMZNc",
+        "side": "BUY",
+        "tokens": 0.9527409621221098,
+        "price": 262.40080981,
+        "valueUsd": 250.00000000000014,
+        "reason": "BUY AMZNc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+        "liquidityCapped": false,
+        "at": "2026-12-03T02:23:45.791Z",
+        "cycle": 2,
+        "journalTx": null,
+        "journalStatus": "skipped",
+        "agentIdentity": {
+          "ensName": "stockpilotmarkets.eth",
+          "ensStatus": "planned",
+          "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+          "agentId": "yanzpw17.ai",
+          "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+        }
+      },
+      {
+        "symbol": "GOOGLc",
+        "side": "BUY",
+        "tokens": 0.8573238450063413,
+        "price": 291.60509352,
+        "valueUsd": 250.00000000000017,
+        "reason": "BUY GOOGLc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+        "liquidityCapped": false,
+        "at": "2026-12-03T02:23:45.791Z",
+        "cycle": 2,
+        "journalTx": null,
+        "journalStatus": "skipped",
+        "agentIdentity": {
+          "ensName": "stockpilotmarkets.eth",
+          "ensStatus": "planned",
+          "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+          "agentId": "yanzpw17.ai",
+          "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+        }
+      },
+      {
+        "symbol": "METAc",
+        "side": "BUY",
+        "tokens": 0.38606795907492186,
+        "price": 647.5543855,
+        "valueUsd": 250.00000000000017,
+        "reason": "BUY METAc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+        "liquidityCapped": false,
+        "at": "2026-12-03T02:23:45.791Z",
+        "cycle": 2,
+        "journalTx": null,
+        "journalStatus": "skipped",
+        "agentIdentity": {
+          "ensName": "stockpilotmarkets.eth",
+          "ensStatus": "planned",
+          "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+          "agentId": "yanzpw17.ai",
+          "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+        }
+      },
+      {
+        "symbol": "MSFTc",
+        "side": "BUY",
+        "tokens": 0.5286518742823554,
+        "price": 472.901,
+        "valueUsd": 250.00000000000014,
+        "reason": "BUY MSFTc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+        "liquidityCapped": false,
+        "at": "2026-12-03T02:23:45.791Z",
+        "cycle": 2,
+        "journalTx": null,
+        "journalStatus": "skipped",
+        "agentIdentity": {
+          "ensName": "stockpilotmarkets.eth",
+          "ensStatus": "planned",
+          "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+          "agentId": "yanzpw17.ai",
+          "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+        }
+      },
+      {
+        "symbol": "NVDAc",
+        "side": "BUY",
+        "tokens": 1.6420796401748465,
+        "price": 152.24596535,
+        "valueUsd": 250.00000000000017,
+        "reason": "BUY NVDAc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+        "liquidityCapped": false,
+        "at": "2026-12-03T02:23:45.791Z",
+        "cycle": 2,
+        "journalTx": null,
+        "journalStatus": "skipped",
+        "agentIdentity": {
+          "ensName": "stockpilotmarkets.eth",
+          "ensStatus": "planned",
+          "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+          "agentId": "yanzpw17.ai",
+          "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+        }
+      },
+      {
+        "symbol": "SNDKc",
+        "side": "BUY",
+        "tokens": 0.3444321661461803,
+        "price": 725.83232512,
+        "valueUsd": 250.00000000000017,
+        "reason": "BUY SNDKc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+        "liquidityCapped": false,
+        "at": "2026-12-03T02:23:45.791Z",
+        "cycle": 2,
+        "journalTx": null,
+        "journalStatus": "skipped",
+        "agentIdentity": {
+          "ensName": "stockpilotmarkets.eth",
+          "ensStatus": "planned",
+          "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+          "agentId": "yanzpw17.ai",
+          "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+        }
+      },
+      {
+        "symbol": "SPCXc",
+        "side": "BUY",
+        "tokens": 1.7812253612825728,
+        "price": 140.35281859,
+        "valueUsd": 250.00000000000014,
+        "reason": "BUY SPCXc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+        "liquidityCapped": false,
+        "at": "2026-12-03T02:23:45.791Z",
+        "cycle": 2,
+        "journalTx": null,
+        "journalStatus": "skipped",
+        "agentIdentity": {
+          "ensName": "stockpilotmarkets.eth",
+          "ensStatus": "planned",
+          "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+          "agentId": "yanzpw17.ai",
+          "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+        }
+      },
+      {
+        "symbol": "TSLAc",
+        "side": "BUY",
+        "tokens": 0.5890553182757012,
+        "price": 424.40835732,
+        "valueUsd": 250.00000000000014,
+        "reason": "BUY TSLAc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+        "liquidityCapped": false,
+        "at": "2026-12-03T02:23:45.791Z",
+        "cycle": 2,
+        "journalTx": null,
+        "journalStatus": "skipped",
+        "agentIdentity": {
+          "ensName": "stockpilotmarkets.eth",
+          "ensStatus": "planned",
+          "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+          "agentId": "yanzpw17.ai",
+          "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+        }
+      },
+      {
+        "symbol": "MSTRc",
+        "side": "BUY",
+        "tokens": 2.9712663171423412,
+        "price": 84.13920979,
+        "valueUsd": 250.0000000000001,
+        "reason": "BUY MSTRc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+        "liquidityCapped": false,
+        "at": "2026-12-03T02:23:45.791Z",
+        "cycle": 2,
+        "journalTx": null,
+        "journalStatus": "skipped",
+        "agentIdentity": {
+          "ensName": "stockpilotmarkets.eth",
+          "ensStatus": "planned",
+          "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+          "agentId": "yanzpw17.ai",
+          "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+        }
+      }
+    ],
+    "notes": [
+      "turnover cap: planned $5981.36 exceeds $2500.00 (25% of portfolio); all trades scaled x0.418",
+      "journal: 10 v2 entries built locally ([stockpilotmarkets.eth] reason prefix) — NOT sent on-chain; no wallet step in this cycle"
+    ]
+  },
+  "journalEntries": [
+    {
+      "symbol": "AAPLc",
+      "isBuy": true,
+      "amount": "70969690",
+      "price": "35226305550",
+      "reason": "[stockpilotmarkets.eth] BUY AAPLc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+      "reasonHash": "0xa44121d5d1029df0d9e2b3da3d9e73392bee6017f0b78b71cfb59bec644b9d76",
+      "agentIdentity": {
+        "ensName": "stockpilotmarkets.eth",
+        "ensStatus": "planned",
+        "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+        "agentId": "yanzpw17.ai",
+        "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+      }
+    },
+    {
+      "symbol": "AMZNc",
+      "isBuy": true,
+      "amount": "95274096",
+      "price": "26240080981",
+      "reason": "[stockpilotmarkets.eth] BUY AMZNc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+      "reasonHash": "0xae1645d93ecb3d0b7db15d73c7aec938b21abd264224d2c7f5d951dcdca1b39a",
+      "agentIdentity": {
+        "ensName": "stockpilotmarkets.eth",
+        "ensStatus": "planned",
+        "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+        "agentId": "yanzpw17.ai",
+        "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+      }
+    },
+    {
+      "symbol": "GOOGLc",
+      "isBuy": true,
+      "amount": "85732385",
+      "price": "29160509352",
+      "reason": "[stockpilotmarkets.eth] BUY GOOGLc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+      "reasonHash": "0xa0f156610064204bd79f2cfce6d8926184fcd9a6c46f8ba219cd82c6ac7ea6a6",
+      "agentIdentity": {
+        "ensName": "stockpilotmarkets.eth",
+        "ensStatus": "planned",
+        "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+        "agentId": "yanzpw17.ai",
+        "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+      }
+    },
+    {
+      "symbol": "METAc",
+      "isBuy": true,
+      "amount": "38606796",
+      "price": "64755438550",
+      "reason": "[stockpilotmarkets.eth] BUY METAc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+      "reasonHash": "0x1ffa0a58fbccb53551a0a1b1081e866cf8e51b4dbbc5851b4856dc85bc437ff8",
+      "agentIdentity": {
+        "ensName": "stockpilotmarkets.eth",
+        "ensStatus": "planned",
+        "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+        "agentId": "yanzpw17.ai",
+        "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+      }
+    },
+    {
+      "symbol": "MSFTc",
+      "isBuy": true,
+      "amount": "52865187",
+      "price": "47290100000",
+      "reason": "[stockpilotmarkets.eth] BUY MSFTc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+      "reasonHash": "0xa7cd78e3ed94d1a303c4c59a04cf13b8bb16117d3fee7e19ecf399274109a96a",
+      "agentIdentity": {
+        "ensName": "stockpilotmarkets.eth",
+        "ensStatus": "planned",
+        "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+        "agentId": "yanzpw17.ai",
+        "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+      }
+    },
+    {
+      "symbol": "NVDAc",
+      "isBuy": true,
+      "amount": "164207964",
+      "price": "15224596535",
+      "reason": "[stockpilotmarkets.eth] BUY NVDAc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+      "reasonHash": "0x0aa7d1985f4298ecc2ff6c394f2a975879db6813933db62aab70bc34a1befc79",
+      "agentIdentity": {
+        "ensName": "stockpilotmarkets.eth",
+        "ensStatus": "planned",
+        "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+        "agentId": "yanzpw17.ai",
+        "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+      }
+    },
+    {
+      "symbol": "SNDKc",
+      "isBuy": true,
+      "amount": "34443217",
+      "price": "72583232512",
+      "reason": "[stockpilotmarkets.eth] BUY SNDKc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+      "reasonHash": "0x2d292a01375b3f010d9150622754db895f8447cd15bfceafd9fb00467bd9e5f5",
+      "agentIdentity": {
+        "ensName": "stockpilotmarkets.eth",
+        "ensStatus": "planned",
+        "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+        "agentId": "yanzpw17.ai",
+        "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+      }
+    },
+    {
+      "symbol": "SPCXc",
+      "isBuy": true,
+      "amount": "178122536",
+      "price": "14035281859",
+      "reason": "[stockpilotmarkets.eth] BUY SPCXc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+      "reasonHash": "0x19a00807bf12672b53af0a1381d4cd051bf946c2b819c3aa1f2e49f60eef82c4",
+      "agentIdentity": {
+        "ensName": "stockpilotmarkets.eth",
+        "ensStatus": "planned",
+        "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+        "agentId": "yanzpw17.ai",
+        "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+      }
+    },
+    {
+      "symbol": "TSLAc",
+      "isBuy": true,
+      "amount": "58905532",
+      "price": "42440835732",
+      "reason": "[stockpilotmarkets.eth] BUY TSLAc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+      "reasonHash": "0xd45df5b28e7512144d8a23923b38a9f23a08fa9b501bc25b1bc0e55b0b2e3d22",
+      "agentIdentity": {
+        "ensName": "stockpilotmarkets.eth",
+        "ensStatus": "planned",
+        "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+        "agentId": "yanzpw17.ai",
+        "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+      }
+    },
+    {
+      "symbol": "MSTRc",
+      "isBuy": true,
+      "amount": "297126632",
+      "price": "8413920979",
+      "reason": "[stockpilotmarkets.eth] BUY MSTRc: target 9.50% vs current 3.52% of portfolio ($950.00 vs $351.86); scaled x0.418 by turnover cap",
+      "reasonHash": "0x432d96682bd954512c67bbb15974b56d408432ab4a7c44b80877491c5f828039",
+      "agentIdentity": {
+        "ensName": "stockpilotmarkets.eth",
+        "ensStatus": "planned",
+        "wallet": "0xF34c2A37e64F4F7B7e0920E008EB121599441F4c",
+        "agentId": "yanzpw17.ai",
+        "journalContract": "0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4"
+      }
+    }
+  ],
+  "poolFallback": false,
+  "maxNotionalUsd": 351.86440904580405
+}
