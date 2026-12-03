@@ -10,10 +10,14 @@
 > Original StockPilot entry (Base Stocks Maxxing — Agentic Stock Finance):
 > research notes in [RESEARCH.md](RESEARCH.md).
 >
-> **Status — Day 2 verified (3 Dec 2026):** agent tests **37/37 pass**;
-> live market snapshot runs (`npm run snapshot`): Uniswap v3 WETH/USDC
-> 0.3% pool on Base Sepolia (4,125.07 USDC/WETH at block 66706904) +
-> 10/10 Chainlink NAV stock quotes. Full evidence:
+> **Status — Day 3 verified (3 Dec 2026):** agent tests **58/58 pass**;
+> strategy v2 (liquidity-aware sizing, ≤1% price-impact cap) backtested
+> on the last 2 weeks of live StockPilot data — see [BACKTEST.md](BACKTEST.md):
+> window PnL −$141.05 (−1.45%), win rate 9.09% (1W/10L), max drawdown
+> 8.92%; the cap never bound a window trade (0/20, largest trade $237.82
+> vs the $347.53 cap). Live market snapshot runs (`npm run snapshot`):
+> Uniswap v3 WETH/USDC 0.3% pool on Base Sepolia (4,125.07 USDC/WETH at
+> block 66706904) + 10/10 Chainlink NAV stock quotes. Full evidence:
 > [FEASIBILITY.md](FEASIBILITY.md) · design: [ARCHITECTURE.md](ARCHITECTURE.md).
 > TradeJournal (Base Sepolia):
 > [`0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4`](https://sepolia.basescan.org/address/0x91e643Be543078DFA2CbE4101e06e80C7d62E0F4).
@@ -46,6 +50,19 @@ Everything below was built **during ETHGlobal Agentic Markets (3–10 Dec
   estimates ($100 / $1,000 notionals); latent `SEPOLIA_CHAIN_ID` bug fixed
   (11155111 → 84532); [FEEDBACK.md](FEEDBACK.md) for the Uniswap Developer
   Feedback Form; tests grew 29 → **37/37 pass**.
+- **Day 3 — 3 Dec 2026:** strategy v2 — liquidity-aware sizing
+  (`agent/src/sizing.ts`, ≤1% price-impact cap, $347.53 max notional on
+  the Day-2 pool; null-pool fallback to the v1 fixed-size rule with a
+  warning); backtest on the last 2 weeks of live StockPilot data
+  (`agent/src/backtest.ts`, `npm run backtest`, results:
+  [BACKTEST.md](BACKTEST.md)) — the v1 replay reproduces the live agent
+  exactly (30 trades, $9,574.42), and v2 matches v1 on every window
+  metric because the cap never bound a window trade (0/20); the one
+  honest v2 cost is slower initial deployment (allocation drip-fed over
+  4 cycles instead of 1). Tests grew 37 → **58/58 pass**. The Uniswap
+  feedback form itself is **not yet submitted** (requires a browser
+  session + the user's contact details — see BUILD-LOG Day 3);
+  [FEEDBACK.md](FEEDBACK.md) and the prepared answers are ready.
 
 # StockPilot — research-to-portfolio agent for tokenized stocks
 
@@ -73,6 +90,11 @@ trail.
    per position, max 25% turnover per cycle, 5% cash reserve. The
    first cycle has no history, so it says so and starts with an
    equal-weight allocation; momentum tilts begin as history accrues.
+   **Strategy v2 (Day 3):** every trade is additionally sized from live
+   Uniswap v3 pool liquidity — no trade may exceed the notional whose
+   estimated price impact reaches 1% ($347.53 on the Day-2 pool); when
+   the pool is unreadable the agent falls back to the v1 fixed-size
+   rule with a warning. Backtest: [BACKTEST.md](BACKTEST.md).
 3. **Paper trading** — virtual $10,000 USDC starting capital, fills at
    NAV, no fees, no slippage, no leverage, no shorting.
 4. **Audit trail** — each paper trade is recorded on-chain via
@@ -88,6 +110,7 @@ trail.
 cd agent
 npm install
 npm test            # strategy + portfolio unit tests, API parsing (live)
+npm run backtest    # v1 vs v2 replay on the last 2 weeks of live data
 npm run agent:once  # one full cycle: fetch -> decide -> trade -> journal
 npm run agent:report
 ```

@@ -64,6 +64,14 @@ export const STRATEGY = {
   rebalanceThresholdPct: 0.01,
   /** Trades smaller than this (USD) are skipped as dust. */
   minTradeUsd: 25,
+  /** Strategy v2 (Day 3): no single trade may be sized above the notional
+   *  whose estimated Uniswap v3 price impact reaches this many percent.
+   *  1% is small next to a typical daily stock move (several percent), so
+   *  the cap costs little execution quality on a liquid pool — but on the
+   *  thin Base Sepolia testnet pool it binds hard (Day-2 pool: ~$348),
+   *  which is exactly the honest signal the backtest measures. See
+   *  sizing.ts. */
+  maxPriceImpactPct: 1,
 } as const;
 
 /** Chainlink feed ABI (only what we read). */
