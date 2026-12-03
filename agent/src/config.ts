@@ -39,7 +39,7 @@ export const BASE_RPCS = [
 
 /** Base Sepolia (testnet) RPC for the TradeJournal contract. Chain 84532. */
 export const SEPOLIA_RPC = "https://sepolia.base.org";
-export const SEPOLIA_CHAIN_ID = 11155111;
+export const SEPOLIA_CHAIN_ID = 84532;
 export const SEPOLIA_EXPLORER = "https://sepolia.basescan.org";
 
 /** Strategy risk parameters (all deterministic, see strategy.ts). */
